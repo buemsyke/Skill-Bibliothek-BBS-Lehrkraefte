@@ -19,7 +19,7 @@ dem BG Technik; die Skills selbst sind berufsfeldübergreifend.
 | Wo arbeiten Sie? | So geht's |
 |---|---|
 | **Claude** (claude.ai, Desktop-App) | Unter **Releases** das Paket eines Skills (`<skill>.zip`) oder einer Kategorie herunterladen und in Claude unter *Einstellungen → Fähigkeiten → Skills* hochladen (Kategorie-Pakete vorher entpacken: ein Skill je Upload). Claude lädt einen Skill, sobald der Auftrag passt. |
-| **AIS.chat** oder andere Assistenten ohne Skill-Funktion | Datei `ais-chat/<kategorie>/<skill>.md` öffnen: den Teil **ANWEISUNG** als Anweisung eines eigenen Assistenten einfügen, die **ANHÄNGE** als Wissen bzw. Datei hochladen. Hat der Assistent ein Zeichenlimit, nur die ANWEISUNG einfügen und die Datei vollständig hochladen. |
+| **AIS.chat** oder andere Assistenten ohne Skill-Funktion | Datei `ais-chat/<kategorie>/<skill>.md` öffnen: den Teil **ANWEISUNG** als Anweisung eines eigenen Assistenten einfügen, die **ANHÄNGE** als Wissen bzw. Datei hochladen. Hat der Assistent ein Zeichenlimit, nur die ANWEISUNG einfügen und die Datei vollständig hochladen. **ACHTUNG:** Einige Skills sind für AIS-Chat zu lang! |
 | **Claude Code** | Skill-Ordner aus `skills/<kategorie>/` nach `~/.claude/skills/` (persönlich) oder `<projekt>/.claude/skills/` kopieren. |
 
 **Statt Claude und AIS.chat können auch andere Anbieter wie ChatGPT/Gemini oder Fobizz/SchulKI genutzt werden.**
