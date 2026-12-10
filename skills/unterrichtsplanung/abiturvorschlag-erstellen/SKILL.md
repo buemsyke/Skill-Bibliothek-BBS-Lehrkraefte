@@ -2,7 +2,7 @@
 name: abiturvorschlag-erstellen
 description: Erstellt genehmigungsfähige Vorschläge für die dezentrale Abiturprüfung am Beruflichen Gymnasium in Niedersachsen (Technik mit Schwerpunkt, Berufliche Informatik) – Vorschlag A und B mit Schülermaterial (Handlungssituation, Funktionsbeschreibung mit Betriebsmittelkennzeichen, Aufgaben mit BE und EPA-Operatoren, Anlagen) und Lehrermaterial (unterrichtliche Voraussetzungen, Erwartungshorizont mit AFB je Zeile, Musterlösung mit Bewertungsmerkmal je BE), dazu Bewertungsbogen, Bewertungsmappe und Begleitblatt. Formuliert eindeutig und korrekturfreundlich und prüft per Skript nach dem Katalog der Begutachtung. Verwenden bei „Abiturvorschlag erstellen“, „dezentrale Abiturklausur“, „Abiturklausur Technik“, „Vorschlag A und B“, „Erwartungshorizont fürs Abitur“. Nicht für Klausuren im Halbjahr (klausur-erstellen) und nicht zum Begutachten fertiger Vorschläge.
 metadata:
-  version: "1.22"
+  version: "1.24"
   bibliothek: unterrichtsentwicklung-bbs
   bereich: planung
   stand: "2026-11"
@@ -187,7 +187,9 @@ Muster stehen in eigenen Worten in `references/abitur-aufgabenformat.md`.
    (Z.1/Z.2, über `scripts/zeichnungen_pruefen.py`: ❌ Zeichnung aus Zeichen, eingebundene SVG mit
    Überlagerung oder Überlauf; ⚠ Mermaid, SVG ohne Spec – von Hand? –, schräge Leitungen). Alle ❌
    beheben, ⚠ beheben oder im Begleitblatt begründen; Zeile „Gesamtsummen …“ und Bewertungsmaßstab
-   übernehmen. Satzlängen im Schülermaterial optional mit `scripts/lesbarkeit.py`.
+   übernehmen. Zum Abarbeiten `--hinweise 75_…_hinweise.csv` anhängen: alle ❌ und ⚠ als Liste
+   (Excel, LibreOffice) im Format der Rückmeldungen zur Begutachtung – je Vorschlag ein Block, je Zeile
+   Teilaufgabe · Hinweis · beheben bzw. begründen · Überarbeitet am (überschreibt nie). Satzlängen im Schülermaterial optional mit `scripts/lesbarkeit.py`.
    **Ohne Skriptausführung** (Assistent ohne Code): Summen, AFB je Aufgabe, Takt und BE-Grenzen von
    Hand rechnen, Kennzeichen-Tabelle (BMK × Fundort) aufstellen und im Begleitblatt zeigen; Seiten
    grob schätzen (rund 50 Zeilen à 100 Zeichen je Seite, Abbildungen nach Höhe).

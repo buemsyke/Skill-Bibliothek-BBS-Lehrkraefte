@@ -2,7 +2,7 @@
 name: lernsituation-analysieren
 description: Prüft vorhandene Lernsituationen – als Word, PDF oder Markdown, auch ältere Vorlagen, einzeln oder alle eines Lernfelds – nach der Leitlinie SchuCu-BBS 2024 und den Mustern der Bibliothek. Ein Skript liest jedes Format und liefert einen Vorbefund; darauf folgen Analysebogen mit 16 Kriterien, Phasencheck, Leitidee, Querschnittsaufgaben, DQR-Niveau und Quellen, bei mehreren Lernsituationen Kompetenzraster und Stundenbilanz – jede Einschätzung mit geprüftem Beleg. Ergebnis ist ein Prüfbericht mit Ampel, Stärken und den drei wirksamsten Verbesserungen. Verwenden bei „Prüf diese Lernsituation", „Analysebogen ausfüllen", „Ist unsere LS SchuCu-konform?", „Rückmeldung zur Lernsituation", „wir wollen die LS übernehmen", „alle LS des Lernfelds prüfen". Nicht zum Neuschreiben oder Überführen (lernsituation-dokumentieren), nicht für einzelnes Material ohne Lernsituation (material-pruefen), nie zur Beurteilung von Personen.
 metadata:
-  version: "1.4"
+  version: "1.5"
   bibliothek: unterrichtsentwicklung-bbs
   bereich: pruefen
   stand: "2026-11"

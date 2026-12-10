@@ -115,6 +115,9 @@ Jahresplanung) und für Leistungsüberprüfungen:
 3. Jeder Pflichtinhalt genau einmal federführend; Wiederholungen als „(Wdh.)", Vorbereitung als „(vorb.)".
 4. **Rückwärtsprobe:** Zu jedem ✅ lässt sich ein konkreter Auftrag bzw. eine Phase benennen.
 5. **Stundenbilanz:** Summe der Lernsituationen = Zeitrichtwert des Lernfelds (+ ausgewiesene Erweiterung).
+   Vorher abziehen, was im verfügbaren Stundenbudget sonst noch liegt: Leistungsüberprüfungen
+   (Klausuren), Präsentationen und ein Puffer; die schulinterne Stundenzahl kann unter dem
+   Zeitrichtwert liegen. Eine Planung, die das Budget ohne Puffer ausschöpft, geht nicht auf.
 6. **„geprüft in":** Jeder Kern-K-Code kommt in mindestens einer Leistungsüberprüfung vor –
    und keine Leistungsüberprüfung fragt Stoff ab, der erst **nach** ihr unterrichtet wird.
 

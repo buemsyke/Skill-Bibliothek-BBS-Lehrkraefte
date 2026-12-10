@@ -16,6 +16,12 @@ site:
   index_heading: "[LF 4 – Schülerausgabe]"
   copy_dirs: ["h5p", "examples"]      # bewusst ohne "solutions"
   link_solutions: false
+  # Optional: Titel der Lernsituationen (Kopffeld lernsituation der lesson.md) für Startseite
+  # und Navigation; ohne Kopffeld bleibt die Ausgabe ungegliedert.
+  # lernsituationen:
+  #   A1: "[Titel der Lernsituation]"
+  # Optional: Arbeitsdateien als ZIP (examples/lektion01 -> docs/examples/lektion01.zip)
+  # download_zips: ["examples/lektion01"]
 
 # KI-Transparenzhinweis (Skill ki-kennzeichnung) – eine Quelle für Repository und Ausgabe.
 # Fehlt der Block, ist die Kennzeichnung abgeschaltet.

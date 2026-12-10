@@ -63,7 +63,9 @@ Aufbau, Befehle und Stolperfallen: `references/kursprojekt.md`.
    `python3 scripts/lektion_pruefen.py lessons/*/lesson.md --projekt <projekt>` – meldet H1, die
    still wegfielen, und Hinweise auf verdeckte Schwierigkeiten im Schülerteil. Die Beispieldateien
    unter `copy_dirs` (z. B. `examples/`) werden veröffentlicht: keine Musterlösung einer Aufgabe
-   dort ablegen.
+   dort ablegen, Lösungscode unter `solutions/examples/`. Tragen die Lektionen `lernsituation`
+   und `teil`, gliedert `split` Startseite und Navigation nach Lernsituationen (Titel über
+   `site.lernsituationen`).
    **Modus D vorbereiten:** Lehrerteil der Dateien steht unter `# Lösungen …` bzw.
    `# Didaktische Hinweise` (Bibliotheks-Material tut das).
 3. **Erzeugen:**
@@ -135,7 +137,7 @@ Checkliste aus Leitlinie 2–4 und dem Hinweis, die Ausgabe lokal mit `edu-seite
 artefakt: Veröffentlichungsprotokoll Schülerausgabe
 titel: "[Kurs / Lernfeld / Material]"
 skill: schuelerseiten-veroeffentlichen
-skill_version: "1.7"
+skill_version: "1.8"
 stand: JJJJ-MM-TT
 bildungsgang: "[Beruf / Bildungsgang]"
 curriculare_vorgabe: "[RLP/RRL, Lernfeld mit Titel]"
@@ -198,7 +200,7 @@ veröffentlichen.)*
   Auftrag der Lehrkraft.
 - Empfohlene nächste Skills: `ki-kennzeichnung`, `material-pruefen` (Links)
 
-> KI-gestützt erstellt (Skill schuelerseiten-veroeffentlichen v1.7). Fachliche Prüfung und Verantwortung: Lehrkraft.
+> KI-gestützt erstellt (Skill schuelerseiten-veroeffentlichen v1.8). Fachliche Prüfung und Verantwortung: Lehrkraft.
 
 ## Anhang: references/ki-vereinbarungen.md
 
@@ -418,7 +420,9 @@ Ampel bleiben gültig und können beim nächsten Überarbeiten umgestellt werden
 │   └── 01_gurtfoerderer_warten/
 │       ├── lesson.md                ← H1-Abschnitte = Bausteine der Phasen
 │       └── diagrams/                ← nur .drawio.svg wird veröffentlicht
+├── examples/                        ← nur Aufgabenmaterial (Gerüste, Daten) – wird veröffentlicht
 ├── solutions/                       ← Lösungen, Lösungsdiagramme – nie veröffentlichen
+│   └── examples/lektionNN/          ← Lösungscode zu examples/lektionNN
 ├── h5p/                             ← Quizquellen (*.md) → h5p/generated/*.h5p
 ├── docs/ki-transparenz.md           ← Transparenzerklärung (Skill ki-kennzeichnung)
 ├── scripts/phase_config.yaml        ← Phasen, site-Block, KI-Kennzeichnung
@@ -427,13 +431,17 @@ Ampel bleiben gültig und können beim nächsten Überarbeiten umgestellt werden
 
 **lesson.md:** Frontmatter (`title`, `lesson_id`, `duration`, `learning_goals`; optional
 `kompetenz_codes` sowie `lernsituation` und `teil` "k/n", wenn eine Lernsituation mehrere
-Lektionen umfasst – die Seitenerzeugung wertet sie nicht aus) und feste
+Lektionen umfasst; `edu-seiten` gliedert damit Startseite und Navigation nach Lernsituationen,
+`lernsituation: keine` erscheint als *Zusatzeinheiten*) und feste
 H1-Überschriften (`vorlage-lektion.md`, didaktisch `lektionsmuster.md`). `edu-seiten split` ordnet jede H1 über
 `phase_config.yaml` einer Phase zu; nicht zugeordnete und nicht ausgeschlossene H1 **fallen
 still weg**. Unterüberschriften (`##`) wandern mit ihrer H1.
 
 **phase_config.yaml** (`assets/phase_config-vorlage.yaml`):
-- `site:` – Name, Startseite, `copy_dirs` (ohne `solutions`), `link_solutions: false`.
+- `site:` – Name, Startseite, `copy_dirs` (ohne `solutions`), `link_solutions: false`;
+  optional `lernsituationen:` (Kürzel → Titel für die Gliederung) und `download_zips:`
+  (Ordner aus `copy_dirs`, z. B. `examples/lektion08`, zusätzlich als ZIP zum Herunterladen –
+  in der Lektion als `[lektion08.zip](../../examples/lektion08.zip)` verlinken).
   **Ohne `site:`-Block** heißt die Ausgabe „BINFQ2 Datenbanken" und `solutions/` wird
   mitkopiert (Altlast aus Kompatibilitätsgründen).
 - `phases:` – Reihenfolge = Reihenfolge im LMS; `sections` exakt wie die H1.
@@ -441,6 +449,12 @@ still weg**. Unterüberschriften (`##`) wandern mit ihrer H1.
   Gilt nur für Abschnitte der `lesson.md` – der Ordner `solutions/` wird über `copy_dirs`
   gesteuert.
 - `ki_kennzeichnung:` – Angaben für den Transparenzhinweis (Skill `ki-kennzeichnung`).
+
+**Beispieldateien:** Was unter `copy_dirs` liegt (`examples/`), ist öffentlich – dort nur
+Aufgabenmaterial. Lösungscode gehört nach `solutions/examples/lektionNN/`. Baut eine spätere
+Lektion auf Lösungscode auf (eine Funktionsbibliothek, eine Klasse), nennt sie ihn „Referenz aus
+dem LMS“; die Lehrkraft stellt ihn nach der Abgabe bereit. Eine Deploy-Prüfung, die abbricht,
+wenn eine Datei aus `solutions/` in der Ausgabe liegt, sichert das ab.
 
 **Diagramme:** Aus `lessons/*/diagrams/` wird **jede** `.drawio.svg` kopiert.
 Lösungsdiagramme (`NN_l01_…`) deshalb unter `solutions/diagrams/` (Skill
@@ -509,6 +523,7 @@ Lerngruppe gehört ins LMS.
 | H1 mit Tippfehler („Hilfestellung") | Abschnitt fehlt still | H1 exakt wie in `sections` |
 | Lösungsdiagramm in `lessons/*/diagrams/` | Lösung veröffentlicht | nach `solutions/diagrams/` |
 | `solutions` in `copy_dirs` | Lösungen veröffentlicht | entfernen, `link_solutions: false` |
+| Lösungscode in `examples/` | Lösung als Beispieldatei veröffentlicht | nach `solutions/examples/lektionNN/` |
 | Lehrerteil unter anderer Überschrift | bleibt in der Schülerfassung | umbenennen (`# Didaktische Hinweise`, `# Lösungen …`) |
 | offene `⚠️ Annahme:`/`🔎 Prüfen:` | Planungsnotizen bei Lernenden | in der Lehrerfassung klären |
 
@@ -518,14 +533,15 @@ Lerngruppe gehört ins LMS.
 
 Gemeinsame Referenz für `unterrichtsmaterial-erstellen`, `schuelerseiten-veroeffentlichen`,
 `lernsituation-dokumentieren` und `unterricht-entwickeln`. Beschreibt, wie **Lektionen**
-(`lessons/NN_slug/lesson.md`, je 90 min) die vollständige Handlung einer **Lernsituation** für
+(`lessons/NN_slug/lesson.md`, je 90 oder 45 min) die vollständige Handlung einer **Lernsituation** für
 Lernende umsetzen – zum **Neuerstellen** und zum **Überarbeiten** vorhandener Lektionen.
 Vorlage: `vorlage-lektion.md`, falls vorhanden; Prüfung: `scripts/lektion_pruefen.py`.
 
 Herkunft: Kursprojekt Berufliches Gymnasium, Informatik Q3 (25 Lektionen, 2026), dort aus der
 Rückmeldung der Lernenden („zu viel Text“, „zeitlich zu umfangreich“) und einer Prüfung nach
 SchuCu-BBS 2024 entstanden. Stand 1.16: Der Handlungskreis wird **je Lernsituation** geschlossen,
-nicht je Lektion.
+nicht je Lektion. Stand 1.58: Erkenntnisse aus der Umstellung dieses Kurses ergänzt (Zuschnitt
+nach Inhalt, halbe Einheiten, zentrale Einrichtung, Lösungscode getrennt, Zeitaufnahme).
 ⚠️ Das Muster ist als Ganzes noch nicht mit Lernenden erprobt – Rückmeldungen hier nachtragen.
 
 ## Inhalt
@@ -547,7 +563,8 @@ Lektion trägt alles selbst (so ist die Vorlage gebaut).
 
 Bei mehreren Lektionen steht im Kopf `lernsituation: "<Kurzname>"` und `teil: "k/n"`. Ist
 `lernsituation` gesetzt, ist `teil` Pflicht; `lernsituation: keine` gilt für Zusatzeinheiten wie
-Kompaktstunden oder Klausurvorbereitung. Rollen der Lektionen:
+Kompaktstunden oder Klausurvorbereitung. Die Seitenerzeugung (`edu-seiten`) gliedert
+Startseite und Navigation der Schülerausgabe danach. Rollen der Lektionen:
 
 | Rolle | Phasen (SchuCu-BBS 2024) | typische Bausteine |
 |---|---|---|
@@ -683,7 +700,10 @@ Spiegelstriche verwenden – `**Rolle**`, `**Verdeckte Schwierigkeit (nicht ank�
 `**Zeitplanung**`, `**Kernweg**`, `**Fachsystematische Phase**`, `**Differenzierung**`,
 `**Querverbindung**` –, dann lassen sie sich automatisch in die Dokumentation der
 Lernsituation übernehmen. Beispieldateien, die eine Aufgabe lösen, gehören nicht in die
-Schülerausgabe (`copy_dirs`).
+Schülerausgabe (`copy_dirs`): Öffentliche Beispieldateien sind nur Aufgabenmaterial (Gerüste,
+Daten, Werkzeuge), Lösungscode liegt getrennt (z. B. `solutions/examples/lektionNN/`). Baut eine
+spätere Lektion auf Lösungscode auf (Funktionsbibliothek, Klasse), nennt sie ihn als Referenz,
+die die Lehrkraft nach der Abgabe bereitstellt (LMS) – nicht als Datei im öffentlichen Material.
 
 ## 5. Kurz halten und Zeit ehrlich planen
 
@@ -708,6 +728,17 @@ Lernende empfinden lange Lektionen als Hürde, und was nicht in der Zeitplanung 
 - **Selbsteinschätzung** einmal je Lernsituation (*Vor dem Start* und *Lernweg*); nicht noch
   Ich-kann-Liste, Kompetenzraster und Arbeitsblatt-Selbstcheck in jeder Lektion.
 - **Übungen** (H5P, Wiederholungsaufgaben) sind Festigung außerhalb des Kernwegs.
+- **Halbe Einheiten (45 min):** Kernweg anteilig (rund 30 min), meist eine Erarbeitung oder
+  ein Abschluss. Setzt voraus, dass der Stundenplan 45-min-Einheiten zulässt; sonst enthält
+  die Doppelstunde zwei Teile mit eigener Sicherung.
+- **Einrichtung zentral:** Installieren, Treiber, Testumgebung, Verkabelung kosten je Gruppe
+  schnell 10–15 min. Die Lehrkraft stellt Werkzeuge bereit oder führt den Aufbau mit einer
+  Prüfroutine vor; die verbleibende Einrichtungszeit steht in der Zeitplanung.
+- **Lektionsübergreifend nicht doppeln:** Ein Begriff oder Verfahren wird in der Lektion
+  erklärt, die es einführt; spätere Lektionen verweisen darauf (dieselbe Erklärung in drei
+  Lektionen kostet dreimal Lesezeit).
+- **Partnerarbeit im Distanzunterricht:** Paare oder Teams für Rückmeldung und Vergleich vorher
+  zuteilen – die Suche nach einem Partner „mit anderer Entscheidung“ kostet sonst die Phase.
 
 ## 6. Bestehende Lektionen überarbeiten
 
@@ -715,12 +746,16 @@ Reihenfolge, die sich bewährt hat:
 1. `lektion_pruefen.py` laufen lassen – Ist-Stand je Element, Wortzahl, Zeitplanung.
 2. **Zuschnitt prüfen:** Gehören aufeinanderfolgende Lektionen zu *einer* Handlungssituation und
    *einem* Handlungsergebnis? Dann als eine Lernsituation führen (Kopf `lernsituation`, `teil`).
+   Zugeschnitten wird **nach Inhalt** (gemeinsames Handlungsergebnis, aufeinander aufbauende
+   Produkte, durchgehender Kundenfaden), nicht nach extern bestimmten Terminen wie Klausuren.
    Ein neuer Zuschnitt ändert das schulische Curriculum und braucht den **Bildungsgangbeschluss**
    (`schucu-bbs-2024.md` Abschn. 6, falls vorhanden); Kompetenzcodes und Lernsituations-
    dokumente neu prüfen.
 3. **Bündeln:** Bewertungs- und KI-Kasten, *Vor dem Start*, Entscheiden, Realitätstest,
    Rückmeldung mit Überarbeitung und Lernweg je Lernsituation einmal; Aufgabennummern neu zählen
-   und **alle** Verweise (Lösung, Arbeitsblatt, Beispieldateien, Didaktik) mitziehen.
+   und **alle** Verweise (Lösung, Arbeitsblatt, Beispieldateien, Didaktik) mitziehen. Läuft die
+   Reihe schon, die geänderten Bewertungskriterien (Kasten *So wird bewertet*) vorher bekannt
+   geben.
 4. **Entscheiden nur an echter Stelle** (Abschn. 3).
 5. **Doppeltes streichen:** Fachwissen, Hilfen und Arbeitsblatt dürfen sich nicht
    wiederholen; Lösungscode aus Fachwissen und Hilfen nehmen (analoges Lösungsbeispiel).
@@ -728,7 +763,8 @@ Reihenfolge, die sich bewährt hat:
    (`lernsituationsmuster.md` Abschn. 12, falls vorhanden): Begründung in den Didaktischen
    Hinweisen.
 7. **Kernweg und Zeitplanung** rechnen; Vertiefungen und Übungen als Zusatz kennzeichnen.
-8. Wortzahl vorher und nachher festhalten.
+8. Wortzahl vorher und nachher festhalten; den geschätzten Zeitbedarf als Schätzung
+   kennzeichnen und mit einer Zeitaufnahme in einer Lerngruppe absichern.
 9. Verdeckte Schwierigkeit ergänzen und nur in den Didaktischen Hinweisen beschreiben.
 10. Schülerausgabe neu erzeugen und mit `ausgabe_pruefen.py` prüfen: Es darf nichts aus dem
     Lehrerteil und keine Musterlösung (auch nicht in Beispieldateien) in der Ausgabe stehen.

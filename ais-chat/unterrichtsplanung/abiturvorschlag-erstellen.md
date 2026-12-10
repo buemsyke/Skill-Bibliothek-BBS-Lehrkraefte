@@ -178,7 +178,9 @@ Muster stehen in eigenen Worten in `references/abitur-aufgabenformat.md`.
    (Z.1/Z.2, über `scripts/zeichnungen_pruefen.py`: ❌ Zeichnung aus Zeichen, eingebundene SVG mit
    Überlagerung oder Überlauf; ⚠ Mermaid, SVG ohne Spec – von Hand? –, schräge Leitungen). Alle ❌
    beheben, ⚠ beheben oder im Begleitblatt begründen; Zeile „Gesamtsummen …“ und Bewertungsmaßstab
-   übernehmen. Satzlängen im Schülermaterial optional mit `scripts/lesbarkeit.py`.
+   übernehmen. Zum Abarbeiten `--hinweise 75_…_hinweise.csv` anhängen: alle ❌ und ⚠ als Liste
+   (Excel, LibreOffice) im Format der Rückmeldungen zur Begutachtung – je Vorschlag ein Block, je Zeile
+   Teilaufgabe · Hinweis · beheben bzw. begründen · Überarbeitet am (überschreibt nie). Satzlängen im Schülermaterial optional mit `scripts/lesbarkeit.py`.
    **Ohne Skriptausführung** (Assistent ohne Code): Summen, AFB je Aufgabe, Takt und BE-Grenzen von
    Hand rechnen, Kennzeichen-Tabelle (BMK × Fundort) aufstellen und im Begleitblatt zeigen; Seiten
    grob schätzen (rund 50 Zeilen à 100 Zeichen je Seite, Abbildungen nach Höhe).
@@ -293,7 +295,7 @@ Muster stehen in eigenen Worten in `references/abitur-aufgabenformat.md`.
 artefakt: Abiturvorschlag – Begleitblatt
 titel: "[Thema A] / [Thema B]"
 skill: abiturvorschlag-erstellen
-skill_version: "1.22"
+skill_version: "1.23"
 stand: JJJJ-MM-TT
 bildungsgang: "Berufliches Gymnasium Technik"
 fach: "Technik"
@@ -424,7 +426,7 @@ mit der Merkmaltabelle des Bewertungsrasters.
 - Nach der Genehmigung: Bewertungsmappe aus dem endgültigen Bewertungsbogen neu erzeugen
   (`bewertungsmappe.py`), Kurztexte mit der Fachgruppe abstimmen, dann korrigieren.
 
-> KI-gestützt erstellt (Skill abiturvorschlag-erstellen v1.22). Fachliche Prüfung und Verantwortung: Lehrkraft.
+> KI-gestützt erstellt (Skill abiturvorschlag-erstellen v1.23). Fachliche Prüfung und Verantwortung: Lehrkraft.
 
 ## Anhang: assets/vorlage-bewertungsraster.md
 
@@ -432,7 +434,7 @@ mit der Merkmaltabelle des Bewertungsrasters.
 artefakt: Abiturvorschlag – Bewertungsraster
 titel: "[Thema]"
 skill: abiturvorschlag-erstellen
-skill_version: "1.22"
+skill_version: "1.23"
 stand: JJJJ-MM-TT
 fach: "Technik"
 schwerpunkt: "[Schwerpunkt]"
@@ -488,7 +490,7 @@ status: "KI-Entwurf – fachlich zu prüfen"
 artefakt: Abiturvorschlag – Lehrermaterial
 titel: "[Thema]"
 skill: abiturvorschlag-erstellen
-skill_version: "1.22"
+skill_version: "1.23"
 stand: JJJJ-MM-TT
 bildungsgang: "Berufliches Gymnasium Technik"
 fach: "Technik"
@@ -626,7 +628,7 @@ Die Umrechnung der erreichten BE in Notenpunkte ergibt sich aus folgendem Maßst
 artefakt: Abiturvorschlag – Schülermaterial
 titel: "[Thema]"
 skill: abiturvorschlag-erstellen
-skill_version: "1.22"
+skill_version: "1.23"
 stand: JJJJ-MM-TT
 bildungsgang: "Berufliches Gymnasium Technik"
 fach: "Technik"                 # Technik | Berufliche Informatik
@@ -2988,6 +2990,9 @@ Jahresplanung) und für Leistungsüberprüfungen:
 3. Jeder Pflichtinhalt genau einmal federführend; Wiederholungen als „(Wdh.)", Vorbereitung als „(vorb.)".
 4. **Rückwärtsprobe:** Zu jedem ✅ lässt sich ein konkreter Auftrag bzw. eine Phase benennen.
 5. **Stundenbilanz:** Summe der Lernsituationen = Zeitrichtwert des Lernfelds (+ ausgewiesene Erweiterung).
+   Vorher abziehen, was im verfügbaren Stundenbudget sonst noch liegt: Leistungsüberprüfungen
+   (Klausuren), Präsentationen und ein Puffer; die schulinterne Stundenzahl kann unter dem
+   Zeitrichtwert liegen. Eine Planung, die das Budget ohne Puffer ausschöpft, geht nicht auf.
 6. **„geprüft in":** Jeder Kern-K-Code kommt in mindestens einer Leistungsüberprüfung vor –
    und keine Leistungsüberprüfung fragt Stoff ab, der erst **nach** ihr unterrichtet wird.
 

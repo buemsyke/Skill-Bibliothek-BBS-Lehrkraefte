@@ -2,7 +2,7 @@
 name: schuelerseiten-veroeffentlichen
 description: Erzeugt aus Unterrichtsmaterial mit Lehrerteil eine Schülerausgabe und bereitet die Veröffentlichung vor – im Kursprojekt (lessons/NN/lesson.md) als MkDocs-Schülerseiten je LMS-Phase mit dem mitgelieferten Werkzeug edu-seiten split, bei Einzeldokumenten der Bibliothek als Schülerfassung ohne Lösungen und didaktische Hinweise mit edu-seiten strip. Prüft per Skript, dass keine Lösungen, Erwartungshorizonte, Lösungsdiagramme, vertraulichen Dateien, offenen Prüfaufträge oder Kontaktdaten in die Ausgabe gelangen, dass jede Seite gekennzeichnet ist und kein Abschnitt still wegfällt; baut die Site und führt ein Veröffentlichungsprotokoll mit Freigabe durch die Lehrkraft. Veröffentlicht wird erst nach Freigabe und ausdrücklichem Auftrag. Verwenden bei „Schülerseiten erzeugen", „Schülerfassung ohne Lösungen", „Lehrerteil entfernen", „Kurs als Website veröffentlichen", „GitHub Pages", „Phasen fürs LMS freischalten".
 metadata:
-  version: "1.7"
+  version: "1.8"
   bibliothek: unterrichtsentwicklung-bbs
   bereich: planung
   stand: "2026-11"
@@ -73,7 +73,9 @@ Aufbau, Befehle und Stolperfallen: `references/kursprojekt.md`.
    `python3 scripts/lektion_pruefen.py lessons/*/lesson.md --projekt <projekt>` – meldet H1, die
    still wegfielen, und Hinweise auf verdeckte Schwierigkeiten im Schülerteil. Die Beispieldateien
    unter `copy_dirs` (z. B. `examples/`) werden veröffentlicht: keine Musterlösung einer Aufgabe
-   dort ablegen.
+   dort ablegen, Lösungscode unter `solutions/examples/`. Tragen die Lektionen `lernsituation`
+   und `teil`, gliedert `split` Startseite und Navigation nach Lernsituationen (Titel über
+   `site.lernsituationen`).
    **Modus D vorbereiten:** Lehrerteil der Dateien steht unter `# Lösungen …` bzw.
    `# Didaktische Hinweise` (Bibliotheks-Material tut das).
 3. **Erzeugen:**

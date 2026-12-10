@@ -2,7 +2,7 @@
 name: unterrichtsmaterial-erstellen
 description: Erstellt einsatzfertiges Unterrichtsmaterial für berufsbildende Schulen als Markdown – Arbeitsblätter mit handlungsorientierten Aufträgen, Infotexte, Situationsmaterial (Kundenauftrag, Störmeldung, Lastenheft), Vorlagen (Arbeitsplan, Prüfprotokoll, Projektplan), Übungsaufgaben, Tafelbild, Befundkarten, Entscheidungsmatrix, Rollenkarten, Peer-Feedback, Kannliste, Reflexionsauftrag, Bewertungsraster und Lehrerhandreichung – mit Schüler- und Lehrerfassung und vollständigem Erwartungshorizont, für Lernende kurz und anschaulich. Rechnet Zahlenwerte nach und erfindet keine Quellen. Verwenden, wenn zu einer Lernsituation, einem Projekt, einem Entwurf oder einem Thema ein Arbeitsblatt, ein Infoblatt, eine Lösung, ein Erwartungshorizont oder ein Materialpaket benötigt wird. Vorhandenes Material sprachsensibel überarbeiten (sprachsensibel-ueberarbeiten) oder differenzieren (differenzierung-erstellen) leisten eigene Skills.
 metadata:
-  version: "1.16"
+  version: "1.17"
   bibliothek: unterrichtsentwicklung-bbs
   bereich: planung
   stand: "2026-11"
