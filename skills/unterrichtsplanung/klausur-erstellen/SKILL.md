@@ -2,10 +2,10 @@
 name: klausur-erstellen
 description: Erstellt schriftliche Leistungsüberprüfungen für berufsbildende Schulen – Klassenarbeit, Klausur (auch Qualifikationsphase des Beruflichen Gymnasiums mit EPA-Operatoren, BE und Notenpunkten), Kurzklausur, Lernzielkontrolle (auch Single Choice), Nachschreib- und A/B-Variante – aus Lernsituation, Material oder Lernfeld-Auszug. Kurze Operator-Aufträge, wenig Schreiblast, Abbildungen als Material, Antwortraum je Operator; Erwartungshorizont mit Korrekturschablone, Punkten je Aspekt, Alternativen, Folgefehlern, AFB-Nachweis und Notenschlüssel; Selbstprüfung per Skript, geprüft wird nur Unterrichtetes. Verwenden bei „Klassenarbeit erstellen", „Klausur mit Erwartungshorizont", „Lernzielkontrolle", „Nachschreibarbeit", „B-Gruppe". Nicht für Moodle-Quizze (quizfragen-erstellen) und Abiturvorschläge (abiturvorschlag-erstellen).
 metadata:
-  version: "1.16"
+  version: "1.19"
   bibliothek: unterrichtsentwicklung-bbs
   bereich: planung
-  stand: "2026-11"
+  stand: "2026-12"
   ersetzt: "klausur-erstellen 1.x (eduwerkzeuge)"
 license: CC0 1.0 (Texte), MIT-0 (Skripte) – siehe LICENSE.txt
 ---
@@ -34,7 +34,7 @@ Keine Schülerdaten nötig (Datenschutzstufe 0); Schülerantworten gehören nie 
 |---|---|---|
 | **Klassenarbeit / Klausur** | Ende einer Lernsituation oder des Lernfelds | 90 min Bearbeitungszeit, 60 Punkte, höchstens 10 Hauptaufgaben, AFB 30/40/30 |
 | **Klausur im Beruflichen Gymnasium** (Qualifikationsphase; Takt auch in der Einführungsphase) | Ende eines Lerngebiets oder Halbjahrs | 90–135 min 🔎 Fachkonferenz, Bewertungseinheiten (BE), Takt ≥ 2,0 min/BE, höchstens 6 Aufgaben, EPA-Operatoren, AFB 30/40/30, Notenpunkte; Angabe zum Unterrichtszusammenhang; ggf. PC-Software als Hilfsmittel (`references/berufliches-gymnasium.md`); dezentrale Abiturvorschläge: `abiturvorschlag-erstellen`. Einführungsphase (Jg. 11): kürzere Klausuren, aber derselbe Takt ≥ 2,0 min/P (`--typ klausur-bg`), nicht 1,5 wie die Klassenarbeit |
-| **PC-Klausur** (Durchführungsform jeder Art: Abgabe als Datei, z. B. Word, Excel, Programm) | wie die Art | Takt ≥ 2,0 min/P, **höchstens rund 10 Teilaufgaben je 60 min**, Probelauf der Lehrkraft in der Abgabesoftware × 3 ≤ Bearbeitungszeit (erste PC-Klausur der Klasse × 3–4); Rechenwege auf Papier oder nur wenige tippen lassen; Probeabgabe vor Beginn (`references/klausur-gutepraxis.md` Abschn. 2a) |
+| **PC-Klausur** (Durchführungsform jeder Art: Abgabe als Datei, z. B. Word, Excel, Programm) | wie die Art | Takt ≥ 2,0 min/P, **höchstens rund 10 Teilaufgaben je 60 min**, Probelauf der Lehrkraft in der Abgabesoftware × 3 ≤ Bearbeitungszeit (erste PC-Klausur der Klasse × 3–4); Rechenwege auf Papier oder nur wenige tippen lassen; Probeabgabe vor Beginn; Antwortdatei mit festen Zeilenmarken ohne Löschzwang; im Abgabeordner nur die Klausurdatei; Abgabe-Check vor dem Einsammeln (`references/klausur-gutepraxis.md` Abschn. 2a) |
 | **Kurzklausur** | Ende einer Lernsituation | 45 min, 30 Punkte, 4–6 Aufgaben |
 | **Lernzielkontrolle (LZK)** | unterwegs, Grundlagen sichern | 20–25 min, 20–25 Single-Choice- oder Kurzantwortfragen à 1 P, AFB 40/50/10 (sichert Grundlagen, daher wenig AFB III; anders als das Übungsquiz mit 40/40/20) |
 | **Nachschreib- / B-Variante** | Nachschreiben, Sitznachbarn | gleiche Operatoren, AFB, Punkte und Struktur; anderer Kontext oder andere Zahlen |
@@ -197,6 +197,9 @@ Abbildung, Seitenaufbau, Aufsicht: `references/druckfassung-antwortformate.md`.
 - [ ] Takt ≥ 1,5 min/P bzw. ≥ 2,0 min/BE im BG (auch Einführungsphase) und am PC (oder begründet); ≤ 10 Hauptaufgaben; Minutensumme mit Reserve?
 - [ ] Probelauf der Lehrkraft gemessen und × 2,5 (PC × 3) ≤ Bearbeitungszeit?
 - [ ] PC-Klausur: ≤ rund 10 Teilaufgaben je 60 min; jede Aufgabe in der Prüfsoftware gelöst; Vorlage ohne Fallen für AFB I; Probeabgabe eingeplant?
+- [ ] PC-Klausur: Antwortdatei mit festen Zeilenmarken, Platzhalter dürfen stehen bleiben; Abgabe-Check im Aufsichtsblatt; verlangte Ausgabezeilen wörtlich vorgegeben?
+- [ ] PC-Klausur: im Abgabeordner nur die Klausurdatei (Aufgabenblatt als PDF oder Papier); Teilpunkte für Bedienaufgaben (Ergebnis ohne Funktion, Abweichung) im Erwartungshorizont geregelt?
+- [ ] Prüffragen nennen den gemeinten Gegenstand (keine Verwechslung mit einem zitierten Teil); Teilpunktregel je Item?
 - [ ] Verfahren mit den erlaubten Hilfsmitteln ausführbar; Zahlen und Notation wie im Material; Denkfallen nur im Verfahren?
 - [ ] Punktsumme = Gesamtpunkte (Aufgabenteil = Erwartungshorizont)?
 - [ ] Erwartungshorizont mit Aspekten, Punkten, Alternativen, Toleranz, Folgefehlerregel, Korrekturschablone?

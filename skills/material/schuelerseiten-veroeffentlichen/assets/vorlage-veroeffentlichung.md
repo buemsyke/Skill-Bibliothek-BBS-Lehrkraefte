@@ -2,7 +2,7 @@
 artefakt: Veröffentlichungsprotokoll Schülerausgabe
 titel: "[Kurs / Lernfeld / Material]"
 skill: schuelerseiten-veroeffentlichen
-skill_version: "1.7"
+skill_version: "1.8"
 stand: JJJJ-MM-TT
 bildungsgang: "[Beruf / Bildungsgang]"
 curriculare_vorgabe: "[RLP/RRL, Lernfeld mit Titel]"
@@ -65,4 +65,4 @@ veröffentlichen.)*
   Auftrag der Lehrkraft.
 - Empfohlene nächste Skills: `ki-kennzeichnung`, `material-pruefen` (Links)
 
-> KI-gestützt erstellt (Skill schuelerseiten-veroeffentlichen v1.7). Fachliche Prüfung und Verantwortung: Lehrkraft.
+> KI-gestützt erstellt (Skill schuelerseiten-veroeffentlichen v1.8). Fachliche Prüfung und Verantwortung: Lehrkraft.

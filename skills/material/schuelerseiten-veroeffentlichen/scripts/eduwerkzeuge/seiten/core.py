@@ -74,6 +74,17 @@ class SiteConfig(NamedTuple):
     link_solutions: bool = True
     # Musterlösungs-Link auf der Lektionsübersicht nur bis zu dieser Lektion.
     solution_link_max_lesson: int = 9
+    # Projektordner (auch Glob-Muster wie "examples/lektion*"), die zusätzlich
+    # als ZIP zum Herunterladen in die Ausgabe gepackt werden: examples/lektion08
+    # -> docs/examples/lektion08.zip. Nur Ordner innerhalb von copy_dirs.
+    download_zips: tuple[str, ...] = ()
+    # Gruppierung nach Lernsituation: Tragen Lektionen das Kopffeld
+    # ``lernsituation`` (mit ``teil: "k/n"``), gliedern Startseite und
+    # Navigation die Lektionen nach Lernsituationen. Ohne das Kopffeld bleibt
+    # die Ausgabe unverändert. ``lernsituationen`` ordnet Kürzeln Titel zu
+    # (Paare, aus dem Mapping ``site.lernsituationen`` der YAML).
+    group_by_lernsituation: bool = True
+    lernsituationen: tuple[tuple[str, str], ...] = ()
     # KI-Transparenzhinweis aus dem Block ``ki_kennzeichnung:`` derselben
     # phase_config.yaml. None = abgeschaltet (Default; Projekte ohne den Block
     # erzeugen unverändert dieselbe Ausgabe wie bisher).
@@ -147,8 +158,68 @@ def load_site_config(config_path: Path) -> SiteConfig:
         solution_link_max_lesson=int(
             block.get("solution_link_max_lesson", default.solution_link_max_lesson)
         ),
+        download_zips=tuple(block.get("download_zips") or ()),
+        group_by_lernsituation=bool(
+            block.get("group_by_lernsituation", default.group_by_lernsituation)
+        ),
+        lernsituationen=tuple(
+            (str(k), str(v)) for k, v in (block.get("lernsituationen") or {}).items()
+        ),
         ki_hinweis=ki_hinweis,
     )
+
+
+# ========================== Lernsituationen ================================
+
+# Kopffeldwerte, die eine Zusatzeinheit ohne Lernsituation kennzeichnen
+_OHNE_LERNSITUATION = {"", "keine", "-"}
+
+
+def lernsituation_label(kuerzel: str, site: SiteConfig | None = None) -> str:
+    """Beschriftung einer Lernsituation: ``Lernsituation A1 – Titel``.
+
+    Ohne Titel in ``site.lernsituationen`` nur ``Lernsituation A1``; für
+    Zusatzeinheiten (``keine``) ``Zusatzeinheiten``.
+    """
+    if kuerzel.strip().lower() in _OHNE_LERNSITUATION:
+        return "Zusatzeinheiten"
+    titel = dict(site.lernsituationen).get(kuerzel, "") if site else ""
+    return f"Lernsituation {kuerzel} – {titel}" if titel else f"Lernsituation {kuerzel}"
+
+
+def gruppiere_nach_lernsituation(
+    nav_entries: list[dict],
+    site: SiteConfig | None = None,
+) -> list[tuple[str | None, list[dict]]]:
+    """Fasst aufeinanderfolgende Lektionen derselben Lernsituation zusammen.
+
+    Liefert ``[(Beschriftung, Lektionen), …]`` in der Reihenfolge der
+    Lektionen. Ohne Kopffeld ``lernsituation`` in irgendeiner Lektion (oder mit
+    ``group_by_lernsituation: false``) genau eine Gruppe ``(None, alle)`` – die
+    Ausgabe bleibt dann wie bisher.
+    """
+    site = site or SiteConfig()
+    aktiv = site.group_by_lernsituation and any(
+        (e.get("lernsituation") or "").strip().lower() not in _OHNE_LERNSITUATION
+        for e in nav_entries
+    )
+    if not aktiv:
+        return [(None, list(nav_entries))]
+    gruppen: list[tuple[str | None, list[dict]]] = []
+    letzte: str | None = None
+    for entry in nav_entries:
+        label = lernsituation_label(entry.get("lernsituation") or "", site)
+        if gruppen and label == letzte:
+            gruppen[-1][1].append(entry)
+        else:
+            gruppen.append((label, [entry]))
+            letzte = label
+    return gruppen
+
+
+def _yaml_str(text: str) -> str:
+    """Einfach gequoteter YAML-Skalar (Apostrophe verdoppelt)."""
+    return "'" + text.replace("'", "''") + "'"
 
 
 # ========================== Lesson-Parsing =================================
@@ -285,12 +356,16 @@ def generate_lesson_index(
     lesson_slug: str,
     solution_filename: str | None = None,
     solution_link_max_lesson: int = 9,
+    site: SiteConfig | None = None,
 ) -> str:
     """Erzeugt eine Übersichtsseite (index.md) für eine Lektion.
 
     Hinweis: Der Musterlösungs-Link erscheint nur bis einschließlich Lektion
     ``solution_link_max_lesson``; darüber wird er später im LMS freigeschaltet.
     Steuerbar über ``site.solution_link_max_lesson`` in der phase_config.yaml.
+
+    Trägt die Lektion das Kopffeld ``lernsituation`` (und ``teil``), nennt die
+    Übersicht unter der Dauer Lernsituation und Teil.
     """
     lines: list[str] = []
     lines.append("---")
@@ -309,6 +384,13 @@ def generate_lesson_index(
         duration = fm_data.get("duration", "")
         if duration:
             lines.append(f"**Dauer:** {duration}")
+            lines.append("")
+        ls = str(fm_data.get("lernsituation") or "").strip()
+        if (ls.lower() not in _OHNE_LERNSITUATION
+                and (site is None or site.group_by_lernsituation)):
+            teil = str(fm_data.get("teil") or "").strip()
+            zusatz = f", Teil {teil}" if teil else ""
+            lines.append(f"**{lernsituation_label(ls, site)}**{zusatz}")
             lines.append("")
         if goals:
             lines.append("**Lernziele:**")
@@ -399,6 +481,67 @@ def copy_resources(
         print(f"  ✓ {lesson_folder}/diagrams/ kopiert ({n} Dateien)")
 
 
+_ZIP_ZEITSTEMPEL = (1980, 1, 1, 0, 0, 0)
+
+
+def pack_downloads(
+    project_root: Path,
+    out_docs: Path,
+    patterns: tuple[str, ...],
+    allowed_dirs: tuple[str, ...],
+) -> list[Path]:
+    """Packt Projektordner als ZIP-Download in die Schüler-Site.
+
+    ``examples/lektion08`` wird zu ``<out_docs>/examples/lektion08.zip``; im
+    Archiv liegt alles unter dem Ordnernamen (``lektion08/…``), damit Lernende
+    es direkt in ihren Arbeitsordner entpacken können. Die ZIPs sind
+    reproduzierbar (feste Zeitstempel, sortierte Einträge): Ein erneuter Lauf
+    ohne inhaltliche Änderung erzeugt byteweise dieselbe Datei.
+
+    Sicherung: Gepackt wird nur, was innerhalb eines Ordners aus
+    ``allowed_dirs`` (= ``site.copy_dirs``) liegt, also ohnehin veröffentlicht
+    wird. Ein Muster wie ``solutions/…`` wird mit Warnung übersprungen.
+
+    @return  Liste der erzeugten ZIP-Dateien
+    """
+    import zipfile
+
+    root = project_root.resolve()
+    erlaubt = [(root / d).resolve() for d in allowed_dirs]
+    erzeugt: list[Path] = []
+    for muster in patterns:
+        treffer = sorted(p for p in root.glob(muster) if p.is_dir())
+        if not treffer:
+            print(f"  ⚠  download_zips: kein Ordner passt zu '{muster}'")
+        for ordner in treffer:
+            ordner = ordner.resolve()
+            if not any(ordner == e or e in ordner.parents for e in erlaubt):
+                print(f"  ⚠  download_zips: '{ordner.relative_to(root)}' liegt "
+                      "nicht in site.copy_dirs – nicht gepackt.")
+                continue
+            rel = ordner.relative_to(root)
+            ziel = out_docs / rel.parent / f"{rel.name}.zip"
+            ziel.parent.mkdir(parents=True, exist_ok=True)
+            dateien = sorted(
+                f for f in ordner.rglob("*")
+                if f.is_file()
+                and not any(t.startswith(".") or t == "__pycache__"
+                            for t in f.relative_to(ordner).parts)
+            )
+            with zipfile.ZipFile(ziel, "w", zipfile.ZIP_DEFLATED) as zf:
+                for f in dateien:
+                    info = zipfile.ZipInfo(
+                        f"{rel.name}/{f.relative_to(ordner).as_posix()}",
+                        date_time=_ZIP_ZEITSTEMPEL,
+                    )
+                    info.compress_type = zipfile.ZIP_DEFLATED
+                    info.external_attr = 0o644 << 16
+                    zf.writestr(info, f.read_bytes())
+            erzeugt.append(ziel)
+            print(f"  ✓ {rel.as_posix()}.zip gepackt ({len(dateien)} Dateien)")
+    return erzeugt
+
+
 def copy_ki_transparenz(project_root: Path, out_docs: Path,
                         hinweis: KiHinweis) -> bool:
     """Kopiert die ausführliche KI-Transparenzerklärung in die Schüler-Site.
@@ -487,18 +630,26 @@ def generate_student_mkdocs(
     lines.append("")
     lines.append("nav:")
     lines.append("  - Start: index.md")
-    for entry in nav_entries:
-        slug = entry["slug"]
-        label = entry["label"]
-        lines.append(f"  - '{label}':")
-        lines.append(f"    - Übersicht: {slug}/index.md")
-        for phase in entry["phases"]:
-            p_label = phase["title"]
-            p_file = phase["file"]
-            lines.append(f"    - '{p_label}': {slug}/{p_file}")
-        sol_file = entry.get("solution_file")
-        if sol_file and site.link_solutions:
-            lines.append(f"    - Musterlösung: solutions/{sol_file}")
+    for gruppe, eintraege in gruppiere_nach_lernsituation(nav_entries, site):
+        # Mit Lernsituationen eine Ebene tiefer: Lernsituation → Lektion → Phase
+        e = "  " if gruppe is None else "    "
+        if gruppe is not None:
+            lines.append(f"  - {_yaml_str(gruppe)}:")
+        for entry in eintraege:
+            slug = entry["slug"]
+            label = entry["label"]
+            if gruppe is None:
+                lines.append(f"  - '{label}':")
+            else:
+                lines.append(f"{e}- {_yaml_str(label)}:")
+            lines.append(f"{e}  - Übersicht: {slug}/index.md")
+            for phase in entry["phases"]:
+                p_label = phase["title"]
+                p_file = phase["file"]
+                lines.append(f"{e}  - '{p_label}': {slug}/{p_file}")
+            sol_file = entry.get("solution_file")
+            if sol_file and site.link_solutions:
+                lines.append(f"{e}  - Musterlösung: solutions/{sol_file}")
     # Die ausführliche Transparenzerklärung schließt die Navigation ab; jede
     # Seite verlinkt sie ohnehin in ihrem Fußhinweis.
     if site.ki_hinweis is not None:
@@ -563,24 +714,27 @@ def generate_student_index(
                  "Die Lehrkraft schaltet die Phasen jeder Lektion über das "
                  "Lernmanagementsystem (Moodle / itslearning) schrittweise frei.")
     lines.append("")
-    lines.append("## Lektionen")
-    lines.append("")
-    for entry in nav_entries:
-        slug = entry["slug"]
-        lesson_id = entry["lesson_id"]
-        label = entry["label"]
-        lines.append(f"### {label}")
+    for gruppe, eintraege in gruppiere_nach_lernsituation(nav_entries, site):
+        # Ohne Lernsituationen eine gemeinsame Überschrift wie bisher, sonst je
+        # Lernsituation eine; Teilangabe hinter dem Lektionstitel.
+        lines.append(f"## {gruppe or 'Lektionen'}")
         lines.append("")
-        lines.append(f"- [Übersicht]({slug}/index.md)")
-        for phase in entry["phases"]:
-            p_label = phase["title"]
-            p_file = phase["file"]
-            lines.append(f"- [{p_label}]({slug}/{p_file})")
-        # Direktlink auf die ausführliche Musterlösung (aus solutions/)
-        sol_file = entry.get("solution_file")
-        if sol_file and site.link_solutions:
-            lines.append(f"- [Ausführliche Musterlösung](solutions/{sol_file})")
-        lines.append("")
+        for entry in eintraege:
+            slug = entry["slug"]
+            label = entry["label"]
+            teil = (entry.get("teil") or "").strip() if gruppe else ""
+            lines.append(f"### {label}" + (f" (Teil {teil})" if teil else ""))
+            lines.append("")
+            lines.append(f"- [Übersicht]({slug}/index.md)")
+            for phase in entry["phases"]:
+                p_label = phase["title"]
+                p_file = phase["file"]
+                lines.append(f"- [{p_label}]({slug}/{p_file})")
+            # Direktlink auf die ausführliche Musterlösung (aus solutions/)
+            sol_file = entry.get("solution_file")
+            if sol_file and site.link_solutions:
+                lines.append(f"- [Ausführliche Musterlösung](solutions/{sol_file})")
+            lines.append("")
     lines.append("---")
     lines.append("")
     lines.append("*Diese Seiten werden automatisch aus den Quelldateien generiert. "
@@ -851,6 +1005,7 @@ def run_split(
             lesson_slug=lesson_folder,
             solution_filename=solution_filename if site.link_solutions else None,
             solution_link_max_lesson=site.solution_link_max_lesson,
+            site=site,
         )
         (lesson_out / "index.md").write_text(index_content, encoding="utf-8")
 
@@ -860,6 +1015,8 @@ def run_split(
             "slug": lesson_folder,
             "phases": nav_phases,
             "solution_file": solution_filename,
+            "lernsituation": extract_frontmatter_field(fm_text, "lernsituation"),
+            "teil": extract_frontmatter_field(fm_text, "teil"),
         })
 
     print()
@@ -868,6 +1025,9 @@ def run_split(
     if not no_resources:
         print("Ressourcen kopieren:")
         copy_resources(project_root, out_docs, dirs=site.copy_dirs)
+        if site.download_zips:
+            pack_downloads(project_root, out_docs,
+                           site.download_zips, site.copy_dirs)
         if site.ki_hinweis is not None:
             copy_ki_transparenz(project_root, out_docs, site.ki_hinweis)
         print()

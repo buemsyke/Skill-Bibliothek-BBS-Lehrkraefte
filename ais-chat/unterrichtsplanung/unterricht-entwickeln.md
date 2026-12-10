@@ -192,7 +192,7 @@ artefakt: Abschlussbericht
 titel: "[Projekt]"
 projekt: "[Kurzname]"
 skill: unterricht-entwickeln
-skill_version: "1.25"
+skill_version: "1.26"
 stand: JJJJ-MM-TT
 status: "KI-Entwurf – Freigabe durch Lehrkraft/Bildungsgangteam ausstehend"
 ---
@@ -237,7 +237,7 @@ status: "KI-Entwurf – Freigabe durch Lehrkraft/Bildungsgangteam ausstehend"
 - Nächste Schritte: …
 - Empfohlene nächste Skills: [z. B. `unterricht-reflektieren` nach der ersten Stunde]
 
-> KI-gestützt erstellt (Skill unterricht-entwickeln v1.25 und beteiligte Skills). Fachliche Prüfung, Freigabe und Verantwortung: Lehrkraft bzw. Bildungsgangteam.
+> KI-gestützt erstellt (Skill unterricht-entwickeln v1.26 und beteiligte Skills). Fachliche Prüfung, Freigabe und Verantwortung: Lehrkraft bzw. Bildungsgangteam.
 
 ## Anhang: references/berufliches-gymnasium.md
 
@@ -531,6 +531,9 @@ Jahresplanung) und für Leistungsüberprüfungen:
 3. Jeder Pflichtinhalt genau einmal federführend; Wiederholungen als „(Wdh.)", Vorbereitung als „(vorb.)".
 4. **Rückwärtsprobe:** Zu jedem ✅ lässt sich ein konkreter Auftrag bzw. eine Phase benennen.
 5. **Stundenbilanz:** Summe der Lernsituationen = Zeitrichtwert des Lernfelds (+ ausgewiesene Erweiterung).
+   Vorher abziehen, was im verfügbaren Stundenbudget sonst noch liegt: Leistungsüberprüfungen
+   (Klausuren), Präsentationen und ein Puffer; die schulinterne Stundenzahl kann unter dem
+   Zeitrichtwert liegen. Eine Planung, die das Budget ohne Puffer ausschöpft, geht nicht auf.
 6. **„geprüft in":** Jeder Kern-K-Code kommt in mindestens einer Leistungsüberprüfung vor –
    und keine Leistungsüberprüfung fragt Stoff ab, der erst **nach** ihr unterrichtet wird.
 
@@ -918,14 +921,15 @@ Feste Regeln:
 
 Gemeinsame Referenz für `unterrichtsmaterial-erstellen`, `schuelerseiten-veroeffentlichen`,
 `lernsituation-dokumentieren` und `unterricht-entwickeln`. Beschreibt, wie **Lektionen**
-(`lessons/NN_slug/lesson.md`, je 90 min) die vollständige Handlung einer **Lernsituation** für
+(`lessons/NN_slug/lesson.md`, je 90 oder 45 min) die vollständige Handlung einer **Lernsituation** für
 Lernende umsetzen – zum **Neuerstellen** und zum **Überarbeiten** vorhandener Lektionen.
 Vorlage: `vorlage-lektion.md`, falls vorhanden; Prüfung: `scripts/lektion_pruefen.py`.
 
 Herkunft: Kursprojekt Berufliches Gymnasium, Informatik Q3 (25 Lektionen, 2026), dort aus der
 Rückmeldung der Lernenden („zu viel Text“, „zeitlich zu umfangreich“) und einer Prüfung nach
 SchuCu-BBS 2024 entstanden. Stand 1.16: Der Handlungskreis wird **je Lernsituation** geschlossen,
-nicht je Lektion.
+nicht je Lektion. Stand 1.58: Erkenntnisse aus der Umstellung dieses Kurses ergänzt (Zuschnitt
+nach Inhalt, halbe Einheiten, zentrale Einrichtung, Lösungscode getrennt, Zeitaufnahme).
 ⚠️ Das Muster ist als Ganzes noch nicht mit Lernenden erprobt – Rückmeldungen hier nachtragen.
 
 ## Inhalt
@@ -947,7 +951,8 @@ Lektion trägt alles selbst (so ist die Vorlage gebaut).
 
 Bei mehreren Lektionen steht im Kopf `lernsituation: "<Kurzname>"` und `teil: "k/n"`. Ist
 `lernsituation` gesetzt, ist `teil` Pflicht; `lernsituation: keine` gilt für Zusatzeinheiten wie
-Kompaktstunden oder Klausurvorbereitung. Rollen der Lektionen:
+Kompaktstunden oder Klausurvorbereitung. Die Seitenerzeugung (`edu-seiten`) gliedert
+Startseite und Navigation der Schülerausgabe danach. Rollen der Lektionen:
 
 | Rolle | Phasen (SchuCu-BBS 2024) | typische Bausteine |
 |---|---|---|
@@ -1083,7 +1088,10 @@ Spiegelstriche verwenden – `**Rolle**`, `**Verdeckte Schwierigkeit (nicht ank�
 `**Zeitplanung**`, `**Kernweg**`, `**Fachsystematische Phase**`, `**Differenzierung**`,
 `**Querverbindung**` –, dann lassen sie sich automatisch in die Dokumentation der
 Lernsituation übernehmen. Beispieldateien, die eine Aufgabe lösen, gehören nicht in die
-Schülerausgabe (`copy_dirs`).
+Schülerausgabe (`copy_dirs`): Öffentliche Beispieldateien sind nur Aufgabenmaterial (Gerüste,
+Daten, Werkzeuge), Lösungscode liegt getrennt (z. B. `solutions/examples/lektionNN/`). Baut eine
+spätere Lektion auf Lösungscode auf (Funktionsbibliothek, Klasse), nennt sie ihn als Referenz,
+die die Lehrkraft nach der Abgabe bereitstellt (LMS) – nicht als Datei im öffentlichen Material.
 
 ## 5. Kurz halten und Zeit ehrlich planen
 
@@ -1108,6 +1116,17 @@ Lernende empfinden lange Lektionen als Hürde, und was nicht in der Zeitplanung 
 - **Selbsteinschätzung** einmal je Lernsituation (*Vor dem Start* und *Lernweg*); nicht noch
   Ich-kann-Liste, Kompetenzraster und Arbeitsblatt-Selbstcheck in jeder Lektion.
 - **Übungen** (H5P, Wiederholungsaufgaben) sind Festigung außerhalb des Kernwegs.
+- **Halbe Einheiten (45 min):** Kernweg anteilig (rund 30 min), meist eine Erarbeitung oder
+  ein Abschluss. Setzt voraus, dass der Stundenplan 45-min-Einheiten zulässt; sonst enthält
+  die Doppelstunde zwei Teile mit eigener Sicherung.
+- **Einrichtung zentral:** Installieren, Treiber, Testumgebung, Verkabelung kosten je Gruppe
+  schnell 10–15 min. Die Lehrkraft stellt Werkzeuge bereit oder führt den Aufbau mit einer
+  Prüfroutine vor; die verbleibende Einrichtungszeit steht in der Zeitplanung.
+- **Lektionsübergreifend nicht doppeln:** Ein Begriff oder Verfahren wird in der Lektion
+  erklärt, die es einführt; spätere Lektionen verweisen darauf (dieselbe Erklärung in drei
+  Lektionen kostet dreimal Lesezeit).
+- **Partnerarbeit im Distanzunterricht:** Paare oder Teams für Rückmeldung und Vergleich vorher
+  zuteilen – die Suche nach einem Partner „mit anderer Entscheidung“ kostet sonst die Phase.
 
 ## 6. Bestehende Lektionen überarbeiten
 
@@ -1115,12 +1134,16 @@ Reihenfolge, die sich bewährt hat:
 1. `lektion_pruefen.py` laufen lassen – Ist-Stand je Element, Wortzahl, Zeitplanung.
 2. **Zuschnitt prüfen:** Gehören aufeinanderfolgende Lektionen zu *einer* Handlungssituation und
    *einem* Handlungsergebnis? Dann als eine Lernsituation führen (Kopf `lernsituation`, `teil`).
+   Zugeschnitten wird **nach Inhalt** (gemeinsames Handlungsergebnis, aufeinander aufbauende
+   Produkte, durchgehender Kundenfaden), nicht nach extern bestimmten Terminen wie Klausuren.
    Ein neuer Zuschnitt ändert das schulische Curriculum und braucht den **Bildungsgangbeschluss**
    (`schucu-bbs-2024.md` Abschn. 6, falls vorhanden); Kompetenzcodes und Lernsituations-
    dokumente neu prüfen.
 3. **Bündeln:** Bewertungs- und KI-Kasten, *Vor dem Start*, Entscheiden, Realitätstest,
    Rückmeldung mit Überarbeitung und Lernweg je Lernsituation einmal; Aufgabennummern neu zählen
-   und **alle** Verweise (Lösung, Arbeitsblatt, Beispieldateien, Didaktik) mitziehen.
+   und **alle** Verweise (Lösung, Arbeitsblatt, Beispieldateien, Didaktik) mitziehen. Läuft die
+   Reihe schon, die geänderten Bewertungskriterien (Kasten *So wird bewertet*) vorher bekannt
+   geben.
 4. **Entscheiden nur an echter Stelle** (Abschn. 3).
 5. **Doppeltes streichen:** Fachwissen, Hilfen und Arbeitsblatt dürfen sich nicht
    wiederholen; Lösungscode aus Fachwissen und Hilfen nehmen (analoges Lösungsbeispiel).
@@ -1128,7 +1151,8 @@ Reihenfolge, die sich bewährt hat:
    (`lernsituationsmuster.md` Abschn. 12, falls vorhanden): Begründung in den Didaktischen
    Hinweisen.
 7. **Kernweg und Zeitplanung** rechnen; Vertiefungen und Übungen als Zusatz kennzeichnen.
-8. Wortzahl vorher und nachher festhalten.
+8. Wortzahl vorher und nachher festhalten; den geschätzten Zeitbedarf als Schätzung
+   kennzeichnen und mit einer Zeitaufnahme in einer Lerngruppe absichern.
 9. Verdeckte Schwierigkeit ergänzen und nur in den Didaktischen Hinweisen beschreiben.
 10. Schülerausgabe neu erzeugen und mit `ausgabe_pruefen.py` prüfen: Es darf nichts aus dem
     Lehrerteil und keine Musterlösung (auch nicht in Beispieldateien) in der Ausgabe stehen.

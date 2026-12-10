@@ -2,7 +2,7 @@
 name: lernsituation-dokumentieren
 description: Entwickelt und dokumentiert Lernsituationen nach der niedersächsischen Leitlinie SchuCu-BBS 2024 – für Lernfelder der Berufsausbildung und Lerngebiete vollzeitschulischer Bildungsgänge wie des Beruflichen Gymnasiums – mit curricularen Vorgaben, Handlungskompetenz (Fachkompetenz, Personale Kompetenz), genau einer Handlungssituation, Handlungsergebnis, Inhalten, Vereinbarungen inklusive Querschnittsaufgaben, Phasenplanung der vollständigen Handlung, Lernhürden und Mustern für Diagnose-, Projekt-, Experiment- und Urteilsbildungs-Lernsituationen. Überführt ältere Lernsituationen (Handlungsprodukt, 7 Phasen, KMK-Raster) ins 2024er-Format und prüft den eigenen Entwurf mit Analysebogen und Phasencheck. Verwenden, wenn eine Lernsituation für Bildungsgangteam, Jahresplanung oder schulisches Curriculum erstellt, überarbeitet oder aktualisiert werden soll – auch aus einer Themenidee oder einem Ordnungsmittel-Auszug. Vorhandene Lernsituationen nur prüfen mit lernsituation-analysieren.
 metadata:
-  version: "1.15"
+  version: "1.16"
   bibliothek: unterrichtsentwicklung-bbs
   bereich: planung
   stand: "2026-11"

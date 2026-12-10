@@ -2,7 +2,7 @@
 artefakt: Klassenarbeit – Erwartungshorizont
 titel: "[Thema der Arbeit]"
 skill: klausur-erstellen
-skill_version: "1.16"
+skill_version: "1.19"
 stand: JJJJ-MM-TT
 bildungsgang: "[Beruf / Bildungsgang]"
 curriculare_vorgabe: "[RLP/RRL, Lernfeld mit Titel]"
@@ -135,6 +135,9 @@ Freitextanteil.
 | Takt und Minutensumme | | |
 | Probelauf × Faktor (PC: Teilaufgaben je 60 min) | | |
 | Verfahren mit den erlaubten Hilfsmitteln ausführbar, Notation wie im Material | | |
+| Teilpunktregel je Item (auch „keine Teilpunkte“); Prüffragen nennen den gemeinten Gegenstand | | |
+| PC: Antwortdatei ohne Löschzwang, Ausgabezeilen vorgegeben, Abgabe-Check im Aufsichtsblatt | | |
+| PC: im Abgabeordner nur die Klausurdatei; Teilpunkte für Bedienaufgaben (Ergebnis ohne Funktion, Abweichung) geregelt | | |
 | Punktsumme Aufgabenteil = Erwartungshorizont | | |
 | Musterlösung nachgerechnet | | |
 | `klausur_check.py` ohne ❌ | | |
@@ -150,4 +153,4 @@ Freitextanteil.
 - Aufsichtsblatt (bei fremder Aufsicht): `vorlage-aufsichtsblatt.md`
 - Empfohlen: Gegenlesen durch eine zweite Lehrkraft (Lösbarkeit Schritt für Schritt)
 
-> KI-gestützt erstellt (Skill klausur-erstellen v1.16). Fachliche Prüfung und Verantwortung: Lehrkraft.
+> KI-gestützt erstellt (Skill klausur-erstellen v1.19). Fachliche Prüfung und Verantwortung: Lehrkraft.

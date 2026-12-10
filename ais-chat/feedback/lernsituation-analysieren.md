@@ -124,7 +124,7 @@ Verbesserungen, offene Prüfaufträge und je Befund den Skill zum Vertiefen (Kat
 artefakt: LS-Analyse
 titel: "[Titel der geprüften Lernsituation]"
 skill: lernsituation-analysieren
-skill_version: "1.4"
+skill_version: "1.5"
 stand: JJJJ-MM-TT
 bildungsgang: "[Beruf / Bildungsgang]"
 curriculare_vorgabe: "[RLP/RRL, Lernfeld bzw. Lerngebiet mit Nr. und Titel]"
@@ -261,7 +261,7 @@ kurz begründen (z. B. Bestandteil anders benannt).]
 - Empfohlene nächste Skills: `lernsituation-dokumentieren` Modus B (überarbeiten bzw. ins Format
   2024 überführen), weitere je Befund laut Spalte „vertiefen mit“
 
-> KI-gestützt erstellt (Skill lernsituation-analysieren v1.4). Fachliche Prüfung und Verantwortung: Lehrkraft bzw. Bildungsgangteam.
+> KI-gestützt erstellt (Skill lernsituation-analysieren v1.5). Fachliche Prüfung und Verantwortung: Lehrkraft bzw. Bildungsgangteam.
 
 ## Anhang: references/berufliches-gymnasium.md
 
@@ -555,6 +555,9 @@ Jahresplanung) und für Leistungsüberprüfungen:
 3. Jeder Pflichtinhalt genau einmal federführend; Wiederholungen als „(Wdh.)", Vorbereitung als „(vorb.)".
 4. **Rückwärtsprobe:** Zu jedem ✅ lässt sich ein konkreter Auftrag bzw. eine Phase benennen.
 5. **Stundenbilanz:** Summe der Lernsituationen = Zeitrichtwert des Lernfelds (+ ausgewiesene Erweiterung).
+   Vorher abziehen, was im verfügbaren Stundenbudget sonst noch liegt: Leistungsüberprüfungen
+   (Klausuren), Präsentationen und ein Puffer; die schulinterne Stundenzahl kann unter dem
+   Zeitrichtwert liegen. Eine Planung, die das Budget ohne Puffer ausschöpft, geht nicht auf.
 6. **„geprüft in":** Jeder Kern-K-Code kommt in mindestens einer Leistungsüberprüfung vor –
    und keine Leistungsüberprüfung fragt Stoff ab, der erst **nach** ihr unterrichtet wird.
 

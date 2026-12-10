@@ -2,7 +2,7 @@
 artefakt: Abiturvorschlag – Bewertungsraster
 titel: "[Thema]"
 skill: abiturvorschlag-erstellen
-skill_version: "1.22"
+skill_version: "1.23"
 stand: JJJJ-MM-TT
 fach: "Technik"
 schwerpunkt: "[Schwerpunkt]"

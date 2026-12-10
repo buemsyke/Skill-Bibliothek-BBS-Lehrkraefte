@@ -83,6 +83,11 @@ das, besonders bei Klassen, die langsam tippen oder zum ersten Mal am PC geprüf
 | **Vorlage ohne Fallen** | vorbereitete Strukturen (Abschnittsumbrüche, Formatvorlagen, Felder) nicht zur unbeabsichtigten Hürde machen: „auf das gesamte Dokument“ ausdrücklich nennen; was nicht geprüft wird, in der Vorlage fertig |
 | **Ein Werkzeug je Teilaufgabe** | nicht Rechnen und Bedienen in einem Feld mischen; Teilaufgaben, die ungeübte Funktionen erst entdecken lassen (AFB III „erweitern“), höchstens zwei |
 | **Probeabgabe** | vor Beginn speichern, umbenennen, abgeben – zählt nicht zur Bearbeitungszeit |
+| **Antwortdatei ohne Löschzwang** | jede Antwort hinter eine feste Zeilenmarke („Fehler 1: Zeile … Fehlerart …“, „Kriterium 1:“), je Antwort eine Zeile; Platzhalter `___` dürfen stehen bleiben – so auf dem Blatt sagen – oder ganz fehlen. Wer Platzhalter erst löschen muss, tippt oft hinein („OK___“); das darf weder bei der Korrektur von Hand noch mit einem Skript Punkte kosten |
+| **Abgabe-Check vor dem Einsammeln** | am Ende eine Kontrolle im Abgabeordner (Kontrollseite oder Aufsicht): Welche Dateien sind geändert gespeichert, ist die Antwortdatei ausgefüllt, liegen Kopien daneben („- Kopie“, „(1)“)? Die Aufsicht hakt ab. Erfahrungswert aus einer PHP-Klausur (20 Arbeiten): Bei 4 Abgaben lag im Abgabeordner nur die Vorlage oder ein Zwischenstand, die Lösungen standen in anderen Dateien |
+| **Nur die Klausurdatei im Abgabeordner** | Aufgabenblatt als PDF oder auf Papier, nicht als bearbeitbare Datei neben der Klausurdatei; Unterrichtsdateien nicht im Abgabeordner; fester Dateiname für die Klausurdatei. Erfahrungswert aus einer Word-Klausur (27 Arbeiten): je Abgabeordner 4–12 Word-Dateien (Aufgabenblatt, Unterrichtsdateien, Vorlagenkopien) – bei der Korrektur muss man die Klausurdatei erst suchen, und ein Prüfskript hatte das Aufgabenblatt ausgewertet |
+| **Teilpunkte für Bedienaufgaben vorher festlegen** | im Erwartungshorizont je Item: Gibt es Punkte, wenn das Ergebnis sichtbar ist, aber ohne die verlangte Funktion (Nummer oder Verzeichnis getippt, direkt formatiert)? Und wenn die Funktion benutzt ist, aber Ort, Format oder Name abweicht? Sonst fällt die Entscheidung erst nach der Arbeit, unter dem Druck eines schwachen Ergebnisses |
+| **Ausgabe prüfbar machen** | verlangt die Kontrolle eine bestimmte Ausgabe, die Ausgabezeile wörtlich vorgeben (am besten als Kommentar in der Vorlage); im Erwartungshorizont gleichwertige Formen zulassen (Zeilenumbruch mit `<br>` statt `\n`, `22.0` statt `22`) |
 | **Lösbarkeit** | jede Aufgabe in der Prüfsoftware nachweislich lösbar (eine Funktion, die in der Erstellungssoftware anders wirkt, nicht stellen) |
 | **Verfahren und Hilfsmittel** | sind Rechner, Internet oder Tabellenkalkulation gesperrt, muss das Verfahren aus dem Material ohne sie gehen (z. B. Division mit ganzzahligem Rest statt Kommadivision) |
 
@@ -150,6 +155,10 @@ Operator; Mehrfachoperatoren nur, wenn beide Leistungen bewertet werden.
 - **Teilpunktregeln für Rechenwege:** richtiges Ergebnis ohne verlangten Rechenweg nur ein Teil
   der Punkte; ein Regelfehler im sonst richtigen Weg = Teilpunkt; Soll und Ist vertauscht
   (Testen) höchstens die Hälfte; Folgefehler **einmal** werten.
+- **Teilpunkte je Item festlegen:** Für jedes Item steht fest, ob es Teilpunkte gibt und wofür
+  (z. B. Signatur: 1 P. nur, wenn alle Typen stimmen – oder ½ P. für den Rückgabetyp). Fehlt die
+  Regel, entscheidet die Korrektur von Hand nach Gefühl: In einer PHP-Klausur erhielten zwei
+  Arbeiten mit denselben Typen in den Signaturen 1 und 2 P., der Erwartungshorizont sah 0 vor.
 - **Bewusst nicht geprüft** festhalten (unterrichtet, aber nicht Gegenstand dieser Arbeit).
 - Aufgaben-IDs (A1.1 …) und Aspekte eindeutig schreiben, damit Korrekturhilfen sie übernehmen können.
 
@@ -207,6 +216,12 @@ Operator; Mehrfachoperatoren nur, wenn beide Leistungen bewertet werden.
 | Prozentangaben abschreiben | aus den Punkten rechnen |
 | neue Firma für die Prüfung erfinden | Handlungssituation des Unterrichts weiterführen |
 | Erwartungshorizont als Stichwortliste ohne Punkte | Aspekte mit Punkten, Alternativen, Toleranz |
+| Teilpunkte nicht geregelt | je Item festlegen, ob und wofür es Teilpunkte gibt (auch „keine“) |
+| Aufgabe zitiert eine Bedingung, die Prüffrage fragt allgemein („Welche Größe steht in der Bedingung?“) und meint eine andere | den gemeinten Gegenstand in der Frage nennen („… in der verbleibenden Bedingung `temperatur < sollwert`“); in einer PHP-Klausur bezogen viele die Frage auf die zitierte Bedingung |
+| PC: Antwortdatei mit `___`, die gelöscht werden müssen | feste Zeilenmarken; Platzhalter dürfen stehen bleiben |
+| PC: Abgabeordner einsammeln, ohne die Abgabe zu prüfen | Abgabe-Check vor dem Einsammeln; Kopien und Dateien an anderer Stelle klären |
+| PC: Aufgabenblatt als `.docx` und Unterrichtsdateien im Abgabeordner | Aufgabenblatt als PDF oder Papier; im Abgabeordner nur die Klausurdatei |
+| PC: Teilpunkte für „getippt statt Funktion“ erst nach der Arbeit festlegen | im Erwartungshorizont je Bedienaufgabe vorher regeln |
 | Frage zu Stoff, der erst später kommt | Bezug je Teilaufgabe, Abdeckungsmatrix „geprüft in" |
 | W-Fragen („Was ist …?") | Operator + Inhalt + Bedingung |
 | B-Variante mit leichteren Operatoren | gleiche Bauplantabelle |

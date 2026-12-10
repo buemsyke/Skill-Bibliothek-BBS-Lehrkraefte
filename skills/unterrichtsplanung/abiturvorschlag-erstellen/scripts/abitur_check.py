@@ -25,7 +25,7 @@ abiturvorschlag-erstellen und prüft alles, was sich rechnen oder regelbasiert p
 Aufruf:
     python3 abitur_check.py SM.md LM.md [--raster RASTER.md] [--fach technik|informatik] [--zeit 300]
         [--be 120] [--vergleich SM_B.md LM_B.md] [--bewertungsbogen DATEI.md] [--auslagern RASTER.md]
-        [--operatoren PFAD] [--json]
+        [--operatoren PFAD] [--hinweise DATEI.csv] [--json]
 
 Die Merkmaltabellen (genaue Bepunktung) stehen im Bewertungsraster `…_bewertungsraster.md`, nicht im
 Lehrermaterial. Ohne --raster wird die Datei mit gleichem Dateianfang neben dem Lehrermaterial gesucht
@@ -33,12 +33,16 @@ Lehrermaterial. Ohne --raster wird die Datei mit gleichem Dateianfang neben dem 
 weiter gelesen (U.2 ⚠); --auslagern schreibt aus ihnen ein Bewertungsraster (überschreibt nie).
 Operatoren und AFB-Bereiche stehen in references/operatoren-epa-technik.md (Kopie aus _gemeinsam).
 --bewertungsbogen schreibt einen leeren Bewertungsbogen aus den Merkmaltabellen (überschreibt nie).
+--hinweise schreibt alle ❌ und ⚠ als Hinweisliste (CSV, Semikolon, öffnet in Excel und LibreOffice) im Format
+der Rückmeldungen zur Begutachtung: je Vorschlag ein Block, je Zeile Aufgabe · Hinweis · Schülermaterial ·
+Lehrermaterial · Hinweise · Überarbeitet am · Prüfpunkt (überschreibt nie).
 Exit-Code 1 bei ❌. Nur Python-Standardbibliothek; läuft vollständig lokal.
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import math
 import re
@@ -1236,6 +1240,89 @@ def raster_aus_lehrermaterial(info: dict, modell: dict) -> str:
     return "\n".join(z)
 
 
+TEILAUFGABE = r"\d+\.\d+(?:\.\d+)?[a-z]?"
+
+
+def zerlege_befund(text: str) -> list[tuple[str, str]]:
+    """Befundtext in (Teilaufgabe, Hinweis) zerlegen; ohne Bezug → ("Allgemein", Text).
+
+    Befunde nennen Teilaufgaben als „1.2: …“, „1.2 fehlt …“, „1.2/3 …“ oder „1.2 Nr. 3 …“, getrennt durch
+    „; “ oder „, “, teils mit Vorspann („Operatoren verschieden: 1.2: …“)."""
+    zeilen: list[tuple[str, str]] = []
+    rest: list[str] = []
+    folge = rf"(?::|/|,|\s|$)"
+    letzter = ""                          # Vorspann gilt für folgende „; 3.2: …“ weiter
+    for teil in text.split("; "):
+        vorspann = ""
+        m = re.match(rf"^(.*?):\s+(?={TEILAUFGABE}{folge})", teil)
+        if m and not re.fullmatch(TEILAUFGABE, m.group(1).strip()):
+            vorspann, teil = m.group(1).strip(), teil[m.end():]
+            letzter = vorspann
+        elif re.match(rf"\s*{TEILAUFGABE}{folge}", teil):
+            vorspann = letzter
+        else:
+            letzter = ""
+        # Liste nur, wenn sie mit einer Teilaufgabe beginnt – sonst Fließtext wie „(1.1, 1.2 …)“
+        stuecke = (re.split(rf",\s+(?={TEILAUFGABE}{folge})", teil)
+                   if re.match(rf"\s*{TEILAUFGABE}{folge}", teil) else [teil])
+        for st in stuecke:
+            t = re.match(rf"^({TEILAUFGABE})(:\s*|/|\s+Nr\.\s*|\s+|$)(.*)$", st.strip())
+            if not t:
+                rest.append(((vorspann + ": ") if vorspann else "") + st.strip())
+                continue
+            nr, trenner, inhalt = t.groups()
+            if trenner == "/":
+                inhalt = "Merkmal " + inhalt
+            elif "Nr." in trenner:
+                inhalt = "Nr. " + inhalt
+            inhalt = inhalt.strip()
+            zeilen.append((nr, f"{vorspann}: {inhalt}" if vorspann and inhalt else vorspann or inhalt))
+    if rest:
+        zeilen.append(("Allgemein", "; ".join(r for r in rest if r)))
+    return zeilen
+
+
+def _aufgabe_anzeige(nr: str) -> str:
+    """„1.3.“ statt „1.3“ – wie in den Rückmeldungen; Excel macht daraus kein Datum."""
+    return nr + "." if re.fullmatch(r"\d+\.\d+", nr) else nr
+
+
+def _sortier(zeile: tuple[str, str, Befund]) -> tuple:
+    nr, _, b = zeile
+    rang = 0 if b.status == "❌" else 1
+    if nr == "Allgemein":
+        return (1, (), rang)
+    return (0, tuple(int(z) for z in re.findall(r"\d+", nr)), rang)
+
+
+def hinweiszeilen(bloecke: list[tuple[str, list[Befund]]]) -> list[list[str]]:
+    """Tabellenzeilen der Hinweisliste aus (Titel, Befunde) je Vorschlag; nur ❌ und ⚠."""
+    z = [["", "", "", "", "", "Gewählt:", ""]]
+    for i, (titel, befunde) in enumerate(bloecke):
+        if i:
+            z.append([""] * 7)
+        zeilen = [(nr, hinweis, b) for b in befunde if b.status in ("❌", "⚠")
+                  for nr, hinweis in zerlege_befund(b.befund)]
+        if not zeilen:
+            z.append([titel, "Keine Anmerkungen", "", "", "", "", ""])
+            continue
+        ohne_kopf = titel == "Allgemein"      # wie in den Rückmeldungen: „Allgemein;Hinweis“
+        if not ohne_kopf:
+            z.append([titel, "", "Schülermaterial", "Lehrermaterial", "Hinweise", "Überarbeitet am", "Prüfpunkt"])
+        for k, (nr, hinweis, b) in enumerate(sorted(zeilen, key=_sortier)):
+            spalte_a = ("Allgemein" if k == 0 else "") if ohne_kopf else _aufgabe_anzeige(nr)
+            z.append([spalte_a, f"{b.name}: {hinweis}" if hinweis else b.name, "", "",
+                      "beheben" if b.status == "❌" else "beheben oder im Begleitblatt begründen", "",
+                      f"{b.status} {b.kriterium}"])
+    return z
+
+
+def schreibe_hinweise(pfad: Path, bloecke: list[tuple[str, list[Befund]]]) -> None:
+    """Hinweisliste als CSV: Semikolon, UTF-8 mit BOM (Excel), CRLF."""
+    with pfad.open("w", encoding="utf-8-sig", newline="") as f:
+        csv.writer(f, delimiter=";", lineterminator="\r\n").writerows(hinweiszeilen(bloecke))
+
+
 def raster_pfad(lehrermaterial: Path) -> Path:
     return lehrermaterial.with_name(re.sub(r"_?lehrermaterial$", "", lehrermaterial.stem) + "_bewertungsraster.md")
 
@@ -1255,6 +1342,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--auslagern", type=Path, default=None,
                    help="Merkmaltabellen eines älteren Lehrermaterials als Bewertungsraster schreiben (überschreibt nie)")
     p.add_argument("--operatoren", default=None, help="Pfad zu operatoren-epa-technik.md")
+    p.add_argument("--hinweise", type=Path, default=None,
+                   help="❌ und ⚠ als Hinweisliste schreiben (CSV für Excel/LibreOffice, überschreibt nie)")
     p.add_argument("--json", action="store_true")
     a = p.parse_args(argv)
     opdaten = lade_operatoren(operatorenpfad(a.operatoren))
@@ -1279,6 +1368,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if raster is not None and not a.json:
         print(f"Bewertungsraster: {rp}")
+    if a.hinweise and a.hinweise.exists():
+        print(f"{a.hinweise} existiert bereits – nicht überschrieben (anderen Namen wählen).", file=sys.stderr)
+        return 2
+    info_b = None
     if a.vergleich:
         rp_b = raster_pfad(a.vergleich[1])
         bef_b, info_b, mod_b, zus_b = pruefe(a.vergleich[0].read_text(encoding="utf-8"),
@@ -1292,6 +1385,18 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{a.bewertungsbogen} existiert bereits – nicht überschrieben (anderen Namen wählen).", file=sys.stderr)
             return 2
         a.bewertungsbogen.write_text(bewertungsbogen(info, modell), encoding="utf-8")
+    if a.hinweise:
+        titel_a = f"Vorschlag {info.get('vorschlag') or 'A'}"
+        eigene = [b for b in befunde if not b.kriterium.startswith("B:") and b.kriterium != "2.1"]
+        bloecke = [(titel_a, eigene)]
+        if info_b is not None:
+            bloecke.append((f"Vorschlag {info_b.get('vorschlag') or 'B'}",
+                            [Befund(b.kriterium[2:], b.name, b.status, b.befund)
+                             for b in befunde if b.kriterium.startswith("B:")]))
+        allgemein = [b for b in befunde if b.kriterium == "2.1"]
+        if allgemein:
+            bloecke.append(("Allgemein", allgemein))
+        schreibe_hinweise(a.hinweise, bloecke)
     if a.json:
         print(json.dumps({"info": {k: (sorted(v) if isinstance(v, set) else v) for k, v in info.items()},
                           "befunde": [asdict(b) for b in befunde]}, ensure_ascii=False, indent=2))
@@ -1299,6 +1404,8 @@ def main(argv: list[str] | None = None) -> int:
         print(bericht(befunde, info, modell))
         if a.bewertungsbogen:
             print(f"\nBewertungsbogen geschrieben: {a.bewertungsbogen}")
+        if a.hinweise:
+            print(f"Hinweisliste geschrieben: {a.hinweise}")
     return 1 if any(b.status == "❌" for b in befunde) else 0
 
 

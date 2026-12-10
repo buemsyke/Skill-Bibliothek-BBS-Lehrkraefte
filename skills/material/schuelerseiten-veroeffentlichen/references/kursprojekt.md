@@ -18,7 +18,9 @@
 │   └── 01_gurtfoerderer_warten/
 │       ├── lesson.md                ← H1-Abschnitte = Bausteine der Phasen
 │       └── diagrams/                ← nur .drawio.svg wird veröffentlicht
+├── examples/                        ← nur Aufgabenmaterial (Gerüste, Daten) – wird veröffentlicht
 ├── solutions/                       ← Lösungen, Lösungsdiagramme – nie veröffentlichen
+│   └── examples/lektionNN/          ← Lösungscode zu examples/lektionNN
 ├── h5p/                             ← Quizquellen (*.md) → h5p/generated/*.h5p
 ├── docs/ki-transparenz.md           ← Transparenzerklärung (Skill ki-kennzeichnung)
 ├── scripts/phase_config.yaml        ← Phasen, site-Block, KI-Kennzeichnung
@@ -27,13 +29,17 @@
 
 **lesson.md:** Frontmatter (`title`, `lesson_id`, `duration`, `learning_goals`; optional
 `kompetenz_codes` sowie `lernsituation` und `teil` "k/n", wenn eine Lernsituation mehrere
-Lektionen umfasst – die Seitenerzeugung wertet sie nicht aus) und feste
+Lektionen umfasst; `edu-seiten` gliedert damit Startseite und Navigation nach Lernsituationen,
+`lernsituation: keine` erscheint als *Zusatzeinheiten*) und feste
 H1-Überschriften (`vorlage-lektion.md`, didaktisch `lektionsmuster.md`). `edu-seiten split` ordnet jede H1 über
 `phase_config.yaml` einer Phase zu; nicht zugeordnete und nicht ausgeschlossene H1 **fallen
 still weg**. Unterüberschriften (`##`) wandern mit ihrer H1.
 
 **phase_config.yaml** (`assets/phase_config-vorlage.yaml`):
-- `site:` – Name, Startseite, `copy_dirs` (ohne `solutions`), `link_solutions: false`.
+- `site:` – Name, Startseite, `copy_dirs` (ohne `solutions`), `link_solutions: false`;
+  optional `lernsituationen:` (Kürzel → Titel für die Gliederung) und `download_zips:`
+  (Ordner aus `copy_dirs`, z. B. `examples/lektion08`, zusätzlich als ZIP zum Herunterladen –
+  in der Lektion als `[lektion08.zip](../../examples/lektion08.zip)` verlinken).
   **Ohne `site:`-Block** heißt die Ausgabe „BINFQ2 Datenbanken" und `solutions/` wird
   mitkopiert (Altlast aus Kompatibilitätsgründen).
 - `phases:` – Reihenfolge = Reihenfolge im LMS; `sections` exakt wie die H1.
@@ -41,6 +47,12 @@ still weg**. Unterüberschriften (`##`) wandern mit ihrer H1.
   Gilt nur für Abschnitte der `lesson.md` – der Ordner `solutions/` wird über `copy_dirs`
   gesteuert.
 - `ki_kennzeichnung:` – Angaben für den Transparenzhinweis (Skill `ki-kennzeichnung`).
+
+**Beispieldateien:** Was unter `copy_dirs` liegt (`examples/`), ist öffentlich – dort nur
+Aufgabenmaterial. Lösungscode gehört nach `solutions/examples/lektionNN/`. Baut eine spätere
+Lektion auf Lösungscode auf (eine Funktionsbibliothek, eine Klasse), nennt sie ihn „Referenz aus
+dem LMS“; die Lehrkraft stellt ihn nach der Abgabe bereit. Eine Deploy-Prüfung, die abbricht,
+wenn eine Datei aus `solutions/` in der Ausgabe liegt, sichert das ab.
 
 **Diagramme:** Aus `lessons/*/diagrams/` wird **jede** `.drawio.svg` kopiert.
 Lösungsdiagramme (`NN_l01_…`) deshalb unter `solutions/diagrams/` (Skill
@@ -109,5 +121,6 @@ Lerngruppe gehört ins LMS.
 | H1 mit Tippfehler („Hilfestellung") | Abschnitt fehlt still | H1 exakt wie in `sections` |
 | Lösungsdiagramm in `lessons/*/diagrams/` | Lösung veröffentlicht | nach `solutions/diagrams/` |
 | `solutions` in `copy_dirs` | Lösungen veröffentlicht | entfernen, `link_solutions: false` |
+| Lösungscode in `examples/` | Lösung als Beispieldatei veröffentlicht | nach `solutions/examples/lektionNN/` |
 | Lehrerteil unter anderer Überschrift | bleibt in der Schülerfassung | umbenennen (`# Didaktische Hinweise`, `# Lösungen …`) |
 | offene `⚠️ Annahme:`/`🔎 Prüfen:` | Planungsnotizen bei Lernenden | in der Lehrerfassung klären |

@@ -2,7 +2,7 @@
 artefakt: LS-Analyse
 titel: "[Titel der geprüften Lernsituation]"
 skill: lernsituation-analysieren
-skill_version: "1.4"
+skill_version: "1.5"
 stand: JJJJ-MM-TT
 bildungsgang: "[Beruf / Bildungsgang]"
 curriculare_vorgabe: "[RLP/RRL, Lernfeld bzw. Lerngebiet mit Nr. und Titel]"
@@ -139,4 +139,4 @@ kurz begründen (z. B. Bestandteil anders benannt).]
 - Empfohlene nächste Skills: `lernsituation-dokumentieren` Modus B (überarbeiten bzw. ins Format
   2024 überführen), weitere je Befund laut Spalte „vertiefen mit“
 
-> KI-gestützt erstellt (Skill lernsituation-analysieren v1.4). Fachliche Prüfung und Verantwortung: Lehrkraft bzw. Bildungsgangteam.
+> KI-gestützt erstellt (Skill lernsituation-analysieren v1.5). Fachliche Prüfung und Verantwortung: Lehrkraft bzw. Bildungsgangteam.

@@ -24,7 +24,7 @@ Keine Schülerdaten nötig (Datenschutzstufe 0); Schülerantworten gehören nie 
 |---|---|---|
 | **Klassenarbeit / Klausur** | Ende einer Lernsituation oder des Lernfelds | 90 min Bearbeitungszeit, 60 Punkte, höchstens 10 Hauptaufgaben, AFB 30/40/30 |
 | **Klausur im Beruflichen Gymnasium** (Qualifikationsphase; Takt auch in der Einführungsphase) | Ende eines Lerngebiets oder Halbjahrs | 90–135 min 🔎 Fachkonferenz, Bewertungseinheiten (BE), Takt ≥ 2,0 min/BE, höchstens 6 Aufgaben, EPA-Operatoren, AFB 30/40/30, Notenpunkte; Angabe zum Unterrichtszusammenhang; ggf. PC-Software als Hilfsmittel (`references/berufliches-gymnasium.md`); dezentrale Abiturvorschläge: `abiturvorschlag-erstellen`. Einführungsphase (Jg. 11): kürzere Klausuren, aber derselbe Takt ≥ 2,0 min/P (`--typ klausur-bg`), nicht 1,5 wie die Klassenarbeit |
-| **PC-Klausur** (Durchführungsform jeder Art: Abgabe als Datei, z. B. Word, Excel, Programm) | wie die Art | Takt ≥ 2,0 min/P, **höchstens rund 10 Teilaufgaben je 60 min**, Probelauf der Lehrkraft in der Abgabesoftware × 3 ≤ Bearbeitungszeit (erste PC-Klausur der Klasse × 3–4); Rechenwege auf Papier oder nur wenige tippen lassen; Probeabgabe vor Beginn (`references/klausur-gutepraxis.md` Abschn. 2a) |
+| **PC-Klausur** (Durchführungsform jeder Art: Abgabe als Datei, z. B. Word, Excel, Programm) | wie die Art | Takt ≥ 2,0 min/P, **höchstens rund 10 Teilaufgaben je 60 min**, Probelauf der Lehrkraft in der Abgabesoftware × 3 ≤ Bearbeitungszeit (erste PC-Klausur der Klasse × 3–4); Rechenwege auf Papier oder nur wenige tippen lassen; Probeabgabe vor Beginn; Antwortdatei mit festen Zeilenmarken ohne Löschzwang; im Abgabeordner nur die Klausurdatei; Abgabe-Check vor dem Einsammeln (`references/klausur-gutepraxis.md` Abschn. 2a) |
 | **Kurzklausur** | Ende einer Lernsituation | 45 min, 30 Punkte, 4–6 Aufgaben |
 | **Lernzielkontrolle (LZK)** | unterwegs, Grundlagen sichern | 20–25 min, 20–25 Single-Choice- oder Kurzantwortfragen à 1 P, AFB 40/50/10 (sichert Grundlagen, daher wenig AFB III; anders als das Übungsquiz mit 40/40/20) |
 | **Nachschreib- / B-Variante** | Nachschreiben, Sitznachbarn | gleiche Operatoren, AFB, Punkte und Struktur; anderer Kontext oder andere Zahlen |
@@ -187,6 +187,9 @@ Abbildung, Seitenaufbau, Aufsicht: `references/druckfassung-antwortformate.md`.
 - [ ] Takt ≥ 1,5 min/P bzw. ≥ 2,0 min/BE im BG (auch Einführungsphase) und am PC (oder begründet); ≤ 10 Hauptaufgaben; Minutensumme mit Reserve?
 - [ ] Probelauf der Lehrkraft gemessen und × 2,5 (PC × 3) ≤ Bearbeitungszeit?
 - [ ] PC-Klausur: ≤ rund 10 Teilaufgaben je 60 min; jede Aufgabe in der Prüfsoftware gelöst; Vorlage ohne Fallen für AFB I; Probeabgabe eingeplant?
+- [ ] PC-Klausur: Antwortdatei mit festen Zeilenmarken, Platzhalter dürfen stehen bleiben; Abgabe-Check im Aufsichtsblatt; verlangte Ausgabezeilen wörtlich vorgegeben?
+- [ ] PC-Klausur: im Abgabeordner nur die Klausurdatei (Aufgabenblatt als PDF oder Papier); Teilpunkte für Bedienaufgaben (Ergebnis ohne Funktion, Abweichung) im Erwartungshorizont geregelt?
+- [ ] Prüffragen nennen den gemeinten Gegenstand (keine Verwechslung mit einem zitierten Teil); Teilpunktregel je Item?
 - [ ] Verfahren mit den erlaubten Hilfsmitteln ausführbar; Zahlen und Notation wie im Material; Denkfallen nur im Verfahren?
 - [ ] Punktsumme = Gesamtpunkte (Aufgabenteil = Erwartungshorizont)?
 - [ ] Erwartungshorizont mit Aspekten, Punkten, Alternativen, Toleranz, Folgefehlerregel, Korrekturschablone?
@@ -237,7 +240,7 @@ Abbildung, Seitenaufbau, Aufsicht: `references/druckfassung-antwortformate.md`.
 artefakt: Klassenarbeit – Aufsichtsblatt
 titel: "[Thema der Arbeit]"
 skill: klausur-erstellen
-skill_version: "1.16"
+skill_version: "1.19"
 stand: JJJJ-MM-TT
 vertraulich: true
 status: "KI-Entwurf – fachlich zu prüfen"
@@ -258,6 +261,8 @@ status: "KI-Entwurf – fachlich zu prüfen"
 | vor Beginn | Tische leerräumen, Handys in die Tasche vorne im Raum, Ersatzpapier bereitlegen |
 | 0 min | Aufgabenblätter austeilen, Namen auf Seite 1 eintragen lassen, Vollständigkeit prüfen lassen ([N] Seiten) |
 | 0–[90] min | Bearbeitungszeit |
+| [PC-Klausur: vor Beginn] | [Probeabgabe: Datei speichern, umbenennen, abgeben – zählt nicht zur Bearbeitungszeit] |
+| [PC-Klausur: [85] min] | [Abgabe-Check: Kontrollseite aufrufen lassen bzw. Abgabeordner ansehen – Dateien geändert gespeichert, Antwortdatei ausgefüllt, keine Kopien („- Kopie“, „(1)“), keine fremden Dateien (Aufgabenblatt, Unterrichtsdateien)? Auffälliges klären, abhaken] |
 | [90] min | Alle Aufgabenblätter einsammeln – mit allen Seiten und etwaigen Zusatzblättern |
 
 **Zugelassen:** [Schreibzeug (Kugelschreiber oder Füller, nicht rot), Lineal].
@@ -273,6 +278,7 @@ bei scheinbar harmlosen Rückfragen wie „[Muss der Nein-Zweig gezeichnet werde
 | Inhaltliche Frage | „Das ist Teil der Aufgabe.“ Notieren, wer wonach gefragt hat |
 | Platz im Aufgabenblatt reicht nicht | Rückseite nutzen lassen oder Zusatzblatt ausgeben; Name und Aufgabennummer draufschreiben lassen, mit dem Aufgabenblatt einsammeln |
 | Ein Prüfling wird krank | Abbruch und Uhrzeit notieren, Arbeit einsammeln |
+| [PC: Lösung in einer anderen Datei oder einem anderen Ordner gespeichert] | [Datei in den Abgabeordner legen lassen, Dateinamen notieren] |
 | Täuschungsversuch | Sachverhalt notieren, Arbeit **nicht** abbrechen, der Fachlehrkraft melden |
 
 **Notizen der Aufsicht:**
@@ -285,7 +291,7 @@ _____________________________________________________________________
 
 Aufgabenblätter bitte gesammelt im Fach der Fachlehrkraft ablegen: [Ort].
 
-> KI-gestützt erstellt (Skill klausur-erstellen v1.16). Fachliche Prüfung und Verantwortung: Lehrkraft.
+> KI-gestützt erstellt (Skill klausur-erstellen v1.19). Fachliche Prüfung und Verantwortung: Lehrkraft.
 
 ## Anhang: assets/vorlage-erwartungshorizont.md
 
@@ -293,7 +299,7 @@ Aufgabenblätter bitte gesammelt im Fach der Fachlehrkraft ablegen: [Ort].
 artefakt: Klassenarbeit – Erwartungshorizont
 titel: "[Thema der Arbeit]"
 skill: klausur-erstellen
-skill_version: "1.16"
+skill_version: "1.19"
 stand: JJJJ-MM-TT
 bildungsgang: "[Beruf / Bildungsgang]"
 curriculare_vorgabe: "[RLP/RRL, Lernfeld mit Titel]"
@@ -426,6 +432,9 @@ Freitextanteil.
 | Takt und Minutensumme | | |
 | Probelauf × Faktor (PC: Teilaufgaben je 60 min) | | |
 | Verfahren mit den erlaubten Hilfsmitteln ausführbar, Notation wie im Material | | |
+| Teilpunktregel je Item (auch „keine Teilpunkte“); Prüffragen nennen den gemeinten Gegenstand | | |
+| PC: Antwortdatei ohne Löschzwang, Ausgabezeilen vorgegeben, Abgabe-Check im Aufsichtsblatt | | |
+| PC: im Abgabeordner nur die Klausurdatei; Teilpunkte für Bedienaufgaben (Ergebnis ohne Funktion, Abweichung) geregelt | | |
 | Punktsumme Aufgabenteil = Erwartungshorizont | | |
 | Musterlösung nachgerechnet | | |
 | `klausur_check.py` ohne ❌ | | |
@@ -441,7 +450,7 @@ Freitextanteil.
 - Aufsichtsblatt (bei fremder Aufsicht): `vorlage-aufsichtsblatt.md`
 - Empfohlen: Gegenlesen durch eine zweite Lehrkraft (Lösbarkeit Schritt für Schritt)
 
-> KI-gestützt erstellt (Skill klausur-erstellen v1.16). Fachliche Prüfung und Verantwortung: Lehrkraft.
+> KI-gestützt erstellt (Skill klausur-erstellen v1.19). Fachliche Prüfung und Verantwortung: Lehrkraft.
 
 ## Anhang: assets/vorlage-klausur.md
 
@@ -449,7 +458,7 @@ Freitextanteil.
 artefakt: Klassenarbeit – Aufgabenteil
 titel: "[Thema der Arbeit]"
 skill: klausur-erstellen
-skill_version: "1.16"
+skill_version: "1.19"
 stand: JJJJ-MM-TT
 bildungsgang: "[Beruf / Bildungsgang]"
 curriculare_vorgabe: "[RLP/RRL, Lernfeld mit Titel]"
@@ -1620,6 +1629,9 @@ Jahresplanung) und für Leistungsüberprüfungen:
 3. Jeder Pflichtinhalt genau einmal federführend; Wiederholungen als „(Wdh.)", Vorbereitung als „(vorb.)".
 4. **Rückwärtsprobe:** Zu jedem ✅ lässt sich ein konkreter Auftrag bzw. eine Phase benennen.
 5. **Stundenbilanz:** Summe der Lernsituationen = Zeitrichtwert des Lernfelds (+ ausgewiesene Erweiterung).
+   Vorher abziehen, was im verfügbaren Stundenbudget sonst noch liegt: Leistungsüberprüfungen
+   (Klausuren), Präsentationen und ein Puffer; die schulinterne Stundenzahl kann unter dem
+   Zeitrichtwert liegen. Eine Planung, die das Budget ohne Puffer ausschöpft, geht nicht auf.
 6. **„geprüft in":** Jeder Kern-K-Code kommt in mindestens einer Leistungsüberprüfung vor –
    und keine Leistungsüberprüfung fragt Stoff ab, der erst **nach** ihr unterrichtet wird.
 
@@ -1934,6 +1946,11 @@ das, besonders bei Klassen, die langsam tippen oder zum ersten Mal am PC geprüf
 | **Vorlage ohne Fallen** | vorbereitete Strukturen (Abschnittsumbrüche, Formatvorlagen, Felder) nicht zur unbeabsichtigten Hürde machen: „auf das gesamte Dokument“ ausdrücklich nennen; was nicht geprüft wird, in der Vorlage fertig |
 | **Ein Werkzeug je Teilaufgabe** | nicht Rechnen und Bedienen in einem Feld mischen; Teilaufgaben, die ungeübte Funktionen erst entdecken lassen (AFB III „erweitern“), höchstens zwei |
 | **Probeabgabe** | vor Beginn speichern, umbenennen, abgeben – zählt nicht zur Bearbeitungszeit |
+| **Antwortdatei ohne Löschzwang** | jede Antwort hinter eine feste Zeilenmarke („Fehler 1: Zeile … Fehlerart …“, „Kriterium 1:“), je Antwort eine Zeile; Platzhalter `___` dürfen stehen bleiben – so auf dem Blatt sagen – oder ganz fehlen. Wer Platzhalter erst löschen muss, tippt oft hinein („OK___“); das darf weder bei der Korrektur von Hand noch mit einem Skript Punkte kosten |
+| **Abgabe-Check vor dem Einsammeln** | am Ende eine Kontrolle im Abgabeordner (Kontrollseite oder Aufsicht): Welche Dateien sind geändert gespeichert, ist die Antwortdatei ausgefüllt, liegen Kopien daneben („- Kopie“, „(1)“)? Die Aufsicht hakt ab. Erfahrungswert aus einer PHP-Klausur (20 Arbeiten): Bei 4 Abgaben lag im Abgabeordner nur die Vorlage oder ein Zwischenstand, die Lösungen standen in anderen Dateien |
+| **Nur die Klausurdatei im Abgabeordner** | Aufgabenblatt als PDF oder auf Papier, nicht als bearbeitbare Datei neben der Klausurdatei; Unterrichtsdateien nicht im Abgabeordner; fester Dateiname für die Klausurdatei. Erfahrungswert aus einer Word-Klausur (27 Arbeiten): je Abgabeordner 4–12 Word-Dateien (Aufgabenblatt, Unterrichtsdateien, Vorlagenkopien) – bei der Korrektur muss man die Klausurdatei erst suchen, und ein Prüfskript hatte das Aufgabenblatt ausgewertet |
+| **Teilpunkte für Bedienaufgaben vorher festlegen** | im Erwartungshorizont je Item: Gibt es Punkte, wenn das Ergebnis sichtbar ist, aber ohne die verlangte Funktion (Nummer oder Verzeichnis getippt, direkt formatiert)? Und wenn die Funktion benutzt ist, aber Ort, Format oder Name abweicht? Sonst fällt die Entscheidung erst nach der Arbeit, unter dem Druck eines schwachen Ergebnisses |
+| **Ausgabe prüfbar machen** | verlangt die Kontrolle eine bestimmte Ausgabe, die Ausgabezeile wörtlich vorgeben (am besten als Kommentar in der Vorlage); im Erwartungshorizont gleichwertige Formen zulassen (Zeilenumbruch mit `<br>` statt `\n`, `22.0` statt `22`) |
 | **Lösbarkeit** | jede Aufgabe in der Prüfsoftware nachweislich lösbar (eine Funktion, die in der Erstellungssoftware anders wirkt, nicht stellen) |
 | **Verfahren und Hilfsmittel** | sind Rechner, Internet oder Tabellenkalkulation gesperrt, muss das Verfahren aus dem Material ohne sie gehen (z. B. Division mit ganzzahligem Rest statt Kommadivision) |
 
@@ -2001,6 +2018,10 @@ Operator; Mehrfachoperatoren nur, wenn beide Leistungen bewertet werden.
 - **Teilpunktregeln für Rechenwege:** richtiges Ergebnis ohne verlangten Rechenweg nur ein Teil
   der Punkte; ein Regelfehler im sonst richtigen Weg = Teilpunkt; Soll und Ist vertauscht
   (Testen) höchstens die Hälfte; Folgefehler **einmal** werten.
+- **Teilpunkte je Item festlegen:** Für jedes Item steht fest, ob es Teilpunkte gibt und wofür
+  (z. B. Signatur: 1 P. nur, wenn alle Typen stimmen – oder ½ P. für den Rückgabetyp). Fehlt die
+  Regel, entscheidet die Korrektur von Hand nach Gefühl: In einer PHP-Klausur erhielten zwei
+  Arbeiten mit denselben Typen in den Signaturen 1 und 2 P., der Erwartungshorizont sah 0 vor.
 - **Bewusst nicht geprüft** festhalten (unterrichtet, aber nicht Gegenstand dieser Arbeit).
 - Aufgaben-IDs (A1.1 …) und Aspekte eindeutig schreiben, damit Korrekturhilfen sie übernehmen können.
 
@@ -2058,6 +2079,12 @@ Operator; Mehrfachoperatoren nur, wenn beide Leistungen bewertet werden.
 | Prozentangaben abschreiben | aus den Punkten rechnen |
 | neue Firma für die Prüfung erfinden | Handlungssituation des Unterrichts weiterführen |
 | Erwartungshorizont als Stichwortliste ohne Punkte | Aspekte mit Punkten, Alternativen, Toleranz |
+| Teilpunkte nicht geregelt | je Item festlegen, ob und wofür es Teilpunkte gibt (auch „keine“) |
+| Aufgabe zitiert eine Bedingung, die Prüffrage fragt allgemein („Welche Größe steht in der Bedingung?“) und meint eine andere | den gemeinten Gegenstand in der Frage nennen („… in der verbleibenden Bedingung `temperatur < sollwert`“); in einer PHP-Klausur bezogen viele die Frage auf die zitierte Bedingung |
+| PC: Antwortdatei mit `___`, die gelöscht werden müssen | feste Zeilenmarken; Platzhalter dürfen stehen bleiben |
+| PC: Abgabeordner einsammeln, ohne die Abgabe zu prüfen | Abgabe-Check vor dem Einsammeln; Kopien und Dateien an anderer Stelle klären |
+| PC: Aufgabenblatt als `.docx` und Unterrichtsdateien im Abgabeordner | Aufgabenblatt als PDF oder Papier; im Abgabeordner nur die Klausurdatei |
+| PC: Teilpunkte für „getippt statt Funktion“ erst nach der Arbeit festlegen | im Erwartungshorizont je Bedienaufgabe vorher regeln |
 | Frage zu Stoff, der erst später kommt | Bezug je Teilaufgabe, Abdeckungsmatrix „geprüft in" |
 | W-Fragen („Was ist …?") | Operator + Inhalt + Bedingung |
 | B-Variante mit leichteren Operatoren | gleiche Bauplantabelle |
