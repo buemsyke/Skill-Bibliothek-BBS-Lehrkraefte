@@ -150,11 +150,15 @@ LICENSE.md                      Lizenz
 
 ## Rückmeldung
 
-Fehler, Wünsche und Erfahrungen bitte als **Issue** in diesem Repository. Das Repository wird
-automatisch erzeugt; Vorschläge per Pull Request werden von Hand übernommen.
+Fehler, Wünsche und Erfahrungen bitte als **Issue** in diesem Repository. 
+
+Lehrkräfte an berufsbildenden Schulen erreichen mich auch über hubbs.schule. Dort in der Gruppe "Generische KI im Berufsfeld Elektrotechnik".
+
+An einem geschäftlichen Austausch habe ich kein Interesse. Die Bibliothek ist ein privates Nebenprojekt in der Testphase, und meine Zeit dafür ist begrenzt.
+
+Die Inhalte stehen unter CC0 bzw. MIT-0 und können entsprechend genutzt werden. Eine Zusammenarbeit oder Unterstützung meinerseits ist damit nicht verbunden.
 
 ## Lizenz
 
-Texte, Anleitungen und Vorlagen: **CC0 1.0** (gemeinfrei); Skripte: **MIT-0**. Eine Namensnennung ist
-nicht erforderlich. Material, das Sie mit den Skills erstellen, gehört Ihnen – Einzelheiten in
+Texte, Anleitungen und Vorlagen: **CC0 1.0** (gemeinfrei); Skripte: **MIT-0**. Eine Namensnennung ist nicht erforderlich. – Einzelheiten in
 [`LICENSE.md`](LICENSE.md).
