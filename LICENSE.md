@@ -13,7 +13,8 @@ Prüfung durch die Lehrkraft ein Entwurf.
 ## Texte, Anleitungen und Vorlagen – CC0 1.0
 
 Alle Inhalte außer Programmcode (`SKILL.md`, `references/`, `assets/`, `ais-chat/`, README)
-sind unter **CC0 1.0 Universell** gemeinfrei gestellt:
+sind unter **CC0 1.0 Universell** gemeinfrei gestellt, soweit die Rechte beim Herausgeber der
+Bibliothek liegen (Ausnahmen: Abschnitt *Fremde Inhalte*):
 https://creativecommons.org/publicdomain/zero/1.0/deed.de
 
 Sie dürfen die Skills ohne Bedingungen nutzen, verändern, mit anderem Material kombinieren und
@@ -43,7 +44,15 @@ NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FO
 DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-## Amtliche Vorgaben
+## Fremde Inhalte
 
-Für zitierte oder zusammengefasste amtliche Vorgaben (Leitlinie SchuCu-BBS, Rahmenlehrpläne,
-Rahmenrichtlinien, Erlasse, EPA, DQR) gelten deren eigene Bedingungen.
+Nicht unter CC0 bzw. MIT-0 stehen wörtliche oder sinngemäße Auszüge aus Werken Dritter, die in
+den Skills zitiert oder zusammengefasst sind:
+
+- amtliche Vorgaben, z. B. Leitlinie SchuCu-BBS 2024 mit Analysebogen, Rahmenlehrpläne,
+  Rahmenrichtlinien, Erlasse, Operatorenlisten und EPA, DQR;
+- Normen, z. B. Klassen und Kennbuchstaben nach DIN EN IEC 81346-2, GRAFCET nach DIN EN 60848;
+- weitere Quellen, die in den Referenzdateien genannt sind (Fachartikel, Leseproben, Merkblätter).
+
+Für sie gelten die Bedingungen der jeweiligen Rechteinhaber. Die Bibliothek beschränkt sich auf
+kurze Auszüge und eigene Zusammenfassungen; Normtexte selbst sind nicht enthalten.
