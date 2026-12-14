@@ -1,159 +1,101 @@
 # Skill-Bibliothek BBS
 
-KI-Skills für Lehrkräfte an **berufsbildenden Schulen** 
-Die Skills sind nach den **Kategorien von AIS.chat** geordnet.
+KI-Skills für Lehrkräfte an **berufsbildenden Schulen in Niedersachsen** (Schwerpunkt
+Gewerbe-Technik, einschließlich Beruflichem Gymnasium). Bezugsrahmen: Leitlinie **SchuCu-BBS 2024**,
+DQR, Rahmenrichtlinien des Beruflichen Gymnasiums.
 
-> Jeder Skill liefert einen **ersten, vollständigen und geprüften Entwurf** – keine fertige
-> Entscheidung. Fachliche Richtigkeit, Einsatz und Freigabe verantwortet die Lehrkraft bzw. das
-> Bildungsgangteam.
-
-**Bezugsrahmen:** Niedersachsen, Leitlinie **SchuCu-BBS 2024**, DQR, Rahmenrichtlinien des Beruflichen Gymnasiums. Die Skills selbst sind berufsfeldübergreifend. Schwerpunkt Gewerbe-Technik
+> Jeder Skill liefert einen **geprüften Entwurf**, keine fertige Entscheidung. Fachliche
+> Richtigkeit, Einsatz und Freigabe verantwortet die Lehrkraft bzw. das Bildungsgangteam.
 
 ## Schnellstart
 
-| Wo arbeiten Sie? | So geht's |
+| Umgebung | Installation |
 |---|---|
-| **Claude** (claude.ai, Desktop-App) | Unter **Releases** das Paket eines Skills (`<skill>.zip`) oder einer Kategorie herunterladen und in Claude unter *Einstellungen → Fähigkeiten → Skills* hochladen (Kategorie-Pakete vorher entpacken: ein Skill je Upload). Claude lädt einen Skill, sobald der Auftrag passt. |
-| **AIS.chat** oder andere Assistenten ohne Skill-Funktion | Datei `ais-chat/<kategorie>/<skill>.md` öffnen: den Teil **ANWEISUNG** als Anweisung eines eigenen Assistenten einfügen, die **ANHÄNGE** als Wissen bzw. Datei hochladen. Hat der Assistent ein Zeichenlimit, nur die ANWEISUNG einfügen und die Datei vollständig hochladen. **ACHTUNG:** Viele Skills sind für AIS-Chat zu lang! |
-| **Claude Code** (empfohlen) | Skill-Ordner aus `skills/<kategorie>/` nach `~/.claude/skills/` (persönlich) oder `<projekt>/.claude/skills/` kopieren. |
+| **Claude Code** (empfohlen) | Ordner aus `skills/<kategorie>/` nach `~/.claude/skills/` oder `<projekt>/.claude/skills/` kopieren. |
+| **Claude** (claude.ai, Desktop-App) | Paket `<skill>.zip` unter **Releases** laden, unter *Einstellungen → Fähigkeiten → Skills* hochladen (ein Skill je Upload). |
+| **AIS.chat**, ChatGPT, Gemini, fobizz u. a. | `ais-chat/<kategorie>/<skill>.md`: **ANWEISUNG** als Anweisung einfügen, **ANHÄNGE** als Wissen hochladen. Viele Skills überschreiten das Zeichenlimit von AIS.chat. |
 
-**Statt Claude und AIS.chat können auch andere Anbieter wie ChatGPT/Gemini oder Fobizz/SchulKI genutzt werden.**
+Einstieg: `unterricht-entwickeln` wählt die passenden Skills und verkettet sie.
 
-Der Skill `unterricht-entwickeln` wählt und verkettet die übrigen Skills.
+## Skills
 
-## Die Skills nach Kategorien
+Geordnet nach den Kategorien von AIS.chat.
 
-### Unterrichtsplanung
-
-| Skill | macht | typischer Auftrag |
+| Kategorie | Skill | Ergebnis |
 |---|---|---|
-| `unterricht-entwickeln` | wählt passende Skills, verkettet sie über eine Planungsakte und sichert das Ergebnis mit Prüfschritten; Abschlussbericht mit offenen Prüfaufträgen | „Lernsituation mit Material für die erste Doppelstunde" |
-| `dqr-zuordnen` | DQR-Niveau amtlich bestimmen und begründen, Folgen für den Unterricht, Niveauabgleich von Kompetenzen und Aufgaben | „Passt meine LS zu DQR 4?" |
-| `lernsituation-dokumentieren` | Lernsituation nach SchuCu-BBS 2024 entwickeln, ältere LS überführen, mit dem Analysebogen begutachten; didaktische Leitidee, Lernhürden, Muster für Diagnose-, Projekt- und Experiment-LS | „LS zu Wartung Gurtförderer, IM 1. Jahr" |
-| `unterrichtsentwurf-erstellen` | Stundenverlaufsplan, Sequenz mehrerer Stunden oder ausführlicher Entwurf für Unterrichtsbesuch und Prüfungsunterricht | „UB 90 min, Phase Planen" |
-| `bloom-taxonomie` | Ziele und Aufgaben nach Bloom einordnen, Aufgabentreppen, Anspruch heben oder senken | „Sind meine Aufgaben zu leicht?" |
-| `klausur-erstellen` | Klassenarbeit, Klausur, Lernzielkontrolle mit Operator-Aufträgen, Antwortraum, Erwartungshorizont, Korrekturschablone und Notenschlüssel; Selbstprüfung per Skript | „Klassenarbeit 90 min mit Erwartungshorizont“ |
-| `abiturvorschlag-erstellen` | Vorschläge A und B für das dezentrale Abitur am Beruflichen Gymnasium (Technik, Berufliche Informatik): Schüler- und Lehrermaterial, Bewertungsbogen, Bewertungsmappe, Begleitblatt; Prüfung per Skript nach dem Katalog der Begutachtung | „Abiturvorschlag Informationstechnik 2028“ |
+| Unterrichtsplanung | `unterricht-entwickeln` | Orchestrierung: Skills wählen, über die Planungsakte verketten, Abschlussbericht |
+| | `dqr-zuordnen` | DQR-Niveau bestimmen, Kompetenzen und Aufgaben abgleichen |
+| | `lernsituation-dokumentieren` | Lernsituation nach SchuCu-BBS 2024 entwickeln oder überführen |
+| | `unterrichtsentwurf-erstellen` | Stundenverlauf, Sequenz, Entwurf für Unterrichtsbesuch |
+| | `bloom-taxonomie` | Ziele und Aufgaben einordnen, Aufgabentreppen |
+| | `klausur-erstellen` | Klassenarbeit mit Erwartungshorizont, Korrekturschablone, Notenschlüssel |
+| | `abiturvorschlag-erstellen` | Abiturvorschläge A/B (BG Technik, Berufliche Informatik), Ausgabe als Word |
+| Material | `unterrichtsmaterial-erstellen` | Arbeitsblatt, Infotext, Karten, Raster – Schüler- und Lehrerfassung |
+| | `differenzierung-erstellen` | Hilfekarten, Fundamentum/Additum, Wahlaufgaben |
+| | `quizfragen-erstellen` | Quiz aus Markdown nach GIFT (Moodle) und H5P |
+| | `fachdiagramm-erstellen` | Blockschaltbild, Ablauf, Regelkreis, Struktogramm, ER, UML als SVG/draw.io |
+| | `technologieschema-erstellen` | Technologieschema, Schaltplanauszug, GRAFCET, FUP, Netzplan als SVG/draw.io |
+| | `lernlandkarte-erstellen` | Lernlandkarte für edumaps |
+| | `schuelerseiten-veroeffentlichen` | Schülerfassung ohne Lösungen als MkDocs-Seiten |
+| | `material-pruefen` | Fakten-, Code-, Form-, Link- und Metadatencheck mit Ampel |
+| Feedback | `lernsituation-analysieren` | Prüfbericht zu vorhandenen Lernsituationen |
+| | `unterrichtsentwurf-analysieren` | Selbstcheck oder kollegiale Beratung, ohne Note |
+| | `unterricht-reflektieren` | Reflexion und Nachbesprechung, ohne Note |
+| KI und Prompting | `ki-chatbot-einrichten` | Systemanweisung mit Probelauf für Moodle-KI-Chat und AIS.chat |
+| | `ki-kennzeichnung` | Transparenzhinweise für Word, Moodle, edumaps |
+| Lernbegleitung | `agiles-lernen-mit-ki` | Lernpfad in Sprints, Probeprüfung, Rollenspiel, AIS.chat-Paket |
+| Schreiben und Texte | `sprachsensibel-ueberarbeiten` | Sprachsensible Fassung, Wortspeicher, Lesbarkeitswerte |
+| Fachliche Experten | `experiment-planen` | Versuchsanleitung, Gefährdungsbeurteilung als Entwurf |
+| | `wokwi-simulation-erstellen` | Arduino-/ESP32-Simulation mit Testszenarien |
+| | `circuitjs-schaltung-erstellen` | CircuitJS-Schaltung mit Messpunkten und Erwartungswerten |
+| | `programmieraufgabe-erstellen` | C/C++, Python, G-Code mit Startcode, Tests, Musterlösung |
+| Projekte | `technikfolgen-abschaetzen` | Technikfolgenabschätzung mit Quellenmappe und Rollenkarten |
 
-### Material
+## Leitlinien
 
-| Skill | macht | typischer Auftrag |
-|---|---|---|
-| `unterrichtsmaterial-erstellen` | Arbeitsblatt, Infotext, Vorlagen, Raster, Befund- und Rollenkarten, Entscheidungsmatrix, Peer-Feedback, Reflexionsauftrag, Lehrerhandreichung – mit Schüler- und Lehrerfassung | „Arbeitsblatt mit Erwartungshorizont" |
-| `differenzierung-erstellen` | Hilfekarten, Fundamentum/Additum, Sprinter- und Wahlaufgaben, Organisation | „Hilfekarten für Schwächere" |
-| `quizfragen-erstellen` | Quizfragen aus einer Markdown-Quelle nach GIFT (Moodle) und H5P, mit Prüfung von Aufbau und Anforderungsbereichen | „Zehn Übungsfragen zur LS für Moodle" |
-| `fachdiagramm-erstellen` | Blockschaltbild, Ablauf, Regelkreis, Struktogramm, ER- und UML-Diagramm als draw.io/SVG mit Alternativtext | „Regelkreis für das Arbeitsblatt zeichnen" |
-| `technologieschema-erstellen` | Technologieschema (Anlagenbild), Schaltplanauszug mit Schaltzeichen, GRAFCET nach DIN EN 60848, Funktionsplan und Netzplan als SVG und draw.io aus einer YAML-Spec; Kennzeichen nach DIN EN IEC 81346-2 geprüft, Legende als Text | „Technologieschema der Biegestation mit GRAFCET“ |
-| `lernlandkarte-erstellen` | Lernlandkarte für edumaps (nds.edumaps.de) mit Selbstdiagnose, Lernposten, Hilfen und Quiz; Stundenablauf als Zeitstrahl | „Mach aus der LS eine Edumap mit Selbstdiagnose" |
-| `schuelerseiten-veroeffentlichen` | Schülerfassung ohne Lösungen und Lehrerhinweise, MkDocs-Seiten je LMS-Phase; Ausgabeprüfung, Freigabe vor dem Veröffentlichen | „Schülerfassung ohne Lösungen für Moodle" |
-| `material-pruefen` | Fakten-, Plausibilitäts-, Code-, Form- (Material für Lernende), Link- und Metadatencheck mit Prüfbericht und Ampel | „Prüf diesen KI-Entwurf" |
+1. **Code vor KI.** Was regelbasiert lösbar ist, erledigt ein Python-Skript: Formate erzeugen,
+   rechnen, prüfen. Die KI schreibt Inhalte; GIFT, H5P und SVG entstehen nie von Hand.
+2. **Deterministisches Verhalten.** Alle Ergebnisse folgen dem Skill-Vertrag
+   (`references/skill-vertrag.md`): gleicher Dateikopf, Pflichtabschnitte, nummerierte
+   Dateinamen, feste Vorlagen. Zeichnungen entstehen als SVG aus einer YAML-Spec.
+3. **Editierbarkeit.** Jedes Ergebnis entsteht zuerst als Markdown. Nach der Überarbeitung
+   wandelt ein Skript es ins Zielformat (bisher: GIFT/H5P, edumaps, MkDocs, draw.io, Word für
+   Abiturvorschläge). Änderungen nur in der Quelle.
+4. **Prüfen per Skript.** Vor der Ausgabe prüft jeder Skill sein Ergebnis. Annahmen und
+   Unsicheres werden markiert (`⚠️ Annahme:`, `🔎 Prüfen:`), nichts wird erfunden.
+5. **Eigenständig und kombinierbar.** Jeder Skill arbeitet allein; Ergebnisse laufen über die
+   Planungsakte (`00_planungsakte.md`). Ohne Skill-Funktion wird sie von Hand weitergegeben.
+6. **Keine Bewertung von Personen.** Keine Noten und keine Urteile über einzelne Lernende oder
+   Lehrkräfte. Entwürfe für Unterrichtsbesuche nur als gekennzeichneter Selbstcheck.
+7. **Datenschutz.** Keine personenbezogenen Daten von Lernenden in den Chat; Namen werden
+   lokal pseudonymisiert. Vor dem Einsatz von Chatbots mit Lernenden die Vorgaben der Schule
+   beachten.
+8. **Freigabe durch die Lehrkraft.** Material für Lernende erst nach Prüfung einsetzen und als
+   KI-unterstützt kennzeichnen; Versuche gibt nur die Lehrkraft frei.
 
-### Feedback
+## Technik
 
-| Skill | macht | typischer Auftrag |
-|---|---|---|
-| `lernsituation-analysieren` | prüft vorhandene Lernsituationen (Word, PDF, Markdown; auch alle LS eines Lernfelds): Vorbefund per Skript, Analysebogen der Leitlinie, Phasencheck, Leitidee, Querschnittsaufgaben und weitere Aspekte mit Belegen – Prüfbericht mit Ampel, Stärken und den drei wirksamsten Verbesserungen | „Prüf diese Lernsituation, wir wollen sie im Team übernehmen" |
-| `unterrichtsentwurf-analysieren` | Selbstcheck oder kollegiale Beratung zum eigenen Entwurf: Stärken, Entwicklungsfelder mit Belegen, Reflexionsfragen – **ohne Note, ohne Niveaustufe**; prüfungsrelevante Entwürfe nur als gekennzeichneter Selbstcheck | „Schau über meinen UB-Entwurf" |
-| `unterricht-reflektieren` | Reflexion nach der Stunde: Plan und Verlauf, Zielerreichung mit Belegen, höchstens drei Schwerpunkte, Konsequenzen für die Folgestunde; Nachbesprechung nach Hospitation – **ohne Note** | „Reflexion für die Nachbesprechung meines UB" |
-
-### KI und Prompting
-
-| Skill | macht | typischer Auftrag |
-|---|---|---|
-| `ki-chatbot-einrichten` | Chatbot für Lernende oder Lehrkräfte (Moodle-KI-Chat, AIS.chat): Systemanweisung aus Bausteinen, Begrüßung, Probelauf mit Pflichttests, Freigabe; Gutachten zu vorhandenen Systemprompts – **bewertet nie Schülerleistungen** | „Chatbot für meinen Moodle-Kurs, der nicht vorsagt" |
-| `ki-kennzeichnung` | KI-Transparenzhinweis auf jeder Seite, Transparenzerklärung, Hinweistexte für Word, Moodle, edumaps | „Kennzeichne das Material als KI-unterstützt" |
-
-### Lernbegleitung und Coaching
-
-| Skill | macht | typischer Auftrag |
-|---|---|---|
-| `agiles-lernen-mit-ki` | agiles Lernen mit KI für Lehrkräfte und Lernende: Kickoff, Lernpfad aus Sprints, Probeprüfung, Rollenspiel, Retro; Paket für AIS.chat (Lernszenarien, Dialogpartner) | „Meine Azubis sollen sich mit AIS.chat auf die Klassenarbeit vorbereiten" |
-
-### Schreiben und Texte
-
-| Skill | macht | typischer Auftrag |
-|---|---|---|
-| `sprachsensibel-ueberarbeiten` | Material sprachsensibel überarbeiten, Wortspeicher, Satzbausteine, Lesbarkeitswerte; Kundensprache für Beratung und Einweisung | „Für DaZ-SuS, Fachbegriffe bleiben" |
-
-### Fachliche Experten
-
-| Skill | macht | typischer Auftrag |
-|---|---|---|
-| `experiment-planen` | Versuchsanleitung, Lehrerfassung mit Erwartungswerten, Gefährdungsbeurteilung **als Entwurf** – gibt nie einen Versuch frei | „Schülerversuch Elektrolyse mit Wirkungsgrad" |
-| `wokwi-simulation-erstellen` | setzt eine Steuerungsaufgabe als Wokwi-Simulation für Arduino Uno oder ESP32 um: Sketch, Schaltung, Testszenarien, Zeitablauf, Begleitblatt | „Ampelsteuerung als Wokwi-Projekt mit Lösung" |
-| `circuitjs-schaltung-erstellen` | Schaltungen als CircuitJS-Simulation (Falstad) mit Messpunkten, Erwartungswerten und Prüfung in der Engine | „Spannungsteiler mit Poti zum Ausprobieren" |
-| `programmieraufgabe-erstellen` | Programmieraufgaben für Mikrocontroller (C/C++, Arduino, ESP32), Python und G-Code mit Startcode, Testfällen, Hilfen und Musterlösung; Codeprüfung per Skript | „ESP32 soll den Volumenstrom eines Sensors anzeigen" |
-
-### Projekte
-
-| Skill | macht | typischer Auftrag |
-|---|---|---|
-| `technikfolgen-abschaetzen` | Technikfolgenabschätzung mit Hypothesen, Quellenmappe, Perspektiven, Zielkonflikt und Urteil; Rollenkarten für eine Anhörung; ergebnisoffen (Beutelsbacher Konsens) | „TFA zum Windpark mit Rollenspiel im Gemeinderat" |
-
-## So arbeiten die Skills zusammen
-
-- **Unabhängig:** Jeder Skill funktioniert allein. Fehlende Angaben ersetzt er durch markierte
-  Annahmen (`⚠️ Annahme:`) statt lange nachzufragen; Unsicheres markiert er mit `🔎 Prüfen:`.
-- **Kombinierbar:** Alle Skills folgen demselben Skill-Vertrag (`references/skill-vertrag.md` in
-  jedem Skill): gleiche Begriffe, gleicher Dateikopf, nummerierte Dateinamen und eine gemeinsame
-  **Planungsakte** (`00_planungsakte.md`), über die Ergebnisse weitergereicht werden.
-- **Orchestriert:** `unterricht-entwickeln` wählt ein passendes Rezept (z. B. *neue LS mit
-  Material*, *LS prüfen*, *Unterrichtsbesuch vorbereiten*, *Material digital ausspielen*, *KI-Chatbot im Kurs*,
-  *Unterricht reflektieren*) und prüft an festen Stellen: Planung, Material, Abschluss, vor jedem
-  Schülerversuch und vor jeder Veröffentlichung.
-- **Ohne Skill-Funktion** (z. B. AIS.chat) muss die Planungsakte von Hand zwischen den Assistenten
-  weitergegeben werden.
-
-## Datenschutz und Verantwortung
-
-- **Keine personenbezogenen Daten von Lernenden** in den Chat geben (Namen, Noten, Abgaben,
-  Förderbedarfe). Lerngruppen werden nur zusammenfassend beschrieben.
-- **Keine Bewertung durch KI:** Die Skills erstellen Material und Rückmeldungen zu Entwürfen,
-  aber keine Noten und keine Urteile über einzelne Lernende oder Lehrkräfte.
-- **Entwürfe für Unterrichtsbesuch oder Prüfungsunterricht:** Selbstcheck ist erlaubt und wird
-  gekennzeichnet; die Regeln des Studienseminars zur KI-Nutzung gelten.
-- **Experimente:** Gefährdungsbeurteilung nur als Entwurf; Vorversuch und Freigabe verantwortet
-  die Lehrkraft.
-- **Veröffentlichen und Kennzeichnen:** Material für Lernende erst nach eigener Prüfung
-  freigeben und gegebenenfalls als KI-unterstützt kennzeichnen (`ki-kennzeichnung`).
-- Vor dem Einsatz von KI-Chatbots mit Lernenden die Vorgaben der Schule (Schulleitung,
-  Datenschutzbeauftragte bzw. Datenschutzbeauftragter) beachten.
-
-## Technische Hinweise
-
-- Einige Skills prüfen ihre Ergebnisse mit **Python-Skripten** (`scripts/`). In Claude mit
-  Code-Ausführung laufen sie von selbst; nötig ist nur Python 3 (für die Werkzeug-Skills mit
-  PyYAML). Ohne Code-Ausführung – etwa in AIS.chat – arbeiten die Skills ohne diese Prüfung.
-- Die Werkzeug-Skills `quizfragen-erstellen`, `lernlandkarte-erstellen`,
-  `fachdiagramm-erstellen`, `schuelerseiten-veroeffentlichen` und `ki-kennzeichnung` bringen die
-  nötigen Module der *eduwerkzeuge* mit (`scripts/eduwerkzeuge/`, MIT-0). Das Umwandeln in
-  die Zielformate (GIFT, H5P, edumaps-Import, draw.io) braucht Code-Ausführung.
-- Optional: `g++` für die Prüfung von C/C++-Code, `pdftotext` (poppler) für PDF-Dateien.
-
-## Ordnerstruktur
+- Python 3, für Werkzeug-Skills zusätzlich PyYAML; optional `g++` und `pdftotext`.
+  Ohne Code-Ausführung (z. B. AIS.chat) entfallen Prüfung und Umwandlung.
+- Werkzeugmodule aus *eduwerkzeuge* liegen unter `scripts/eduwerkzeuge/` (MIT-0).
 
 ```
-skills/<kategorie>/<skill>/     Skill für Claude: SKILL.md, references/, assets/, scripts/
-ais-chat/<kategorie>/<skill>.md Fassung für AIS.chat und andere Assistenten (ANWEISUNG + ANHÄNGE)
-LICENSE.md                      Lizenz
+skills/<kategorie>/<skill>/      SKILL.md, references/, assets/, scripts/
+ais-chat/<kategorie>/<skill>.md  Fassung ohne Skill-Funktion (ANWEISUNG + ANHÄNGE)
 ```
-## Leitlinien für Skills
 
-- Code vor KI. Was regelbasiert gelöst werden kann wird durch ein (KI-generiertes) Python-Skript umgesetzt.
-- Deterministisches Verhalten. Arbeitsblätter, Klausuren, Unterrichtsmaterial sollen einheitlichen Regeln folgen.
-- Editierbarkeit. Jede KI-Antwort erst als Markdown. Ein Skript wandelt nach manueller Überarbeitung Markdown ins Zielformat (Textverarbeitung, Webseite, PDF).
-- 
-## Rückmeldung
+**Erzeugtes Repository:** Dieses Repository wird mit `bibliothek.py weitergabe` aus einem
+Quellverzeichnis erzeugt, das nicht veröffentlicht ist. Gemeinsame Dateien (Skill-Vertrag,
+Prüfskripte wie `zeichnungen_pruefen.py`) werden zentral gepflegt und in jeden Skill kopiert.
+Jeder Lauf ersetzt alle Dateien. Pull Requests werden deshalb nicht übernommen; Änderungen
+bitte als Issue.
 
-Fehler, Wünsche und Erfahrungen bitte als **Issue** in diesem Repository. 
+## Rückmeldung und Lizenz
 
-Lehrkräfte an berufsbildenden Schulen erreichen mich auch über hubbs.schule. Dort in der Gruppe "Generische KI im Berufsfeld Elektrotechnik".
+Fehler und Wünsche als **Issue**. Lehrkräfte an BBS erreichen mich auch über hubbs.schule
+(Gruppe „Generische KI im Berufsfeld Elektrotechnik“). Die Bibliothek ist ein privates
+Nebenprojekt in der Testphase; geschäftliche Anfragen, Zusammenarbeit oder Support sind
+nicht vorgesehen.
 
-An einem geschäftlichen Austausch habe ich kein Interesse. Die Bibliothek ist ein privates Nebenprojekt in der Testphase, und meine Zeit dafür ist begrenzt.
-
-Die Inhalte stehen unter CC0 bzw. MIT-0 und können entsprechend genutzt werden. Eine Zusammenarbeit oder Unterstützung meinerseits ist damit nicht verbunden.
-
-## Lizenz
-
-Texte, Anleitungen und Vorlagen: **CC0 1.0** (gemeinfrei); Skripte: **MIT-0**. Eine Namensnennung ist nicht erforderlich. – Einzelheiten in
-[`LICENSE.md`](LICENSE.md).
+Texte, Anleitungen und Vorlagen: **CC0 1.0**; Skripte: **MIT-0**. Keine Namensnennung nötig –
+siehe [`LICENSE.md`](LICENSE.md).
