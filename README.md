@@ -1,7 +1,7 @@
 # Skill-Bibliothek BBS
 
-KI-Skills für Lehrkräfte an **berufsbildenden Schulen in Niedersachsen** (Schwerpunkt
-Gewerbe-Technik, einschließlich Beruflichem Gymnasium). Bezugsrahmen: Leitlinie **SchuCu-BBS 2024**,
+KI-Skills für Lehrkräfte an **berufsbildenden Schulen** (Schwerpunkt
+Gewerbe-Technik, einschließlich Beruflichem Gymnasium). Bezugsrahmen: Niedersachen, Leitlinie **SchuCu-BBS 2024**,
 DQR, Rahmenrichtlinien des Beruflichen Gymnasiums.
 
 > Jeder Skill liefert einen **geprüften Entwurf**, keine fertige Entscheidung. Fachliche
