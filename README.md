@@ -1,35 +1,25 @@
-# Skill-Bibliothek BBS – KI-Skills für die Unterrichtsentwicklung
+# Skill-Bibliothek BBS
 
-27 KI-Skills für Lehrkräfte an **berufsbildenden Schulen in Niedersachsen** einschließlich des
-Beruflichen Gymnasiums: Lernsituationen nach der Leitlinie SchuCu-BBS 2024 entwickeln und prüfen, Unterrichtsentwürfe,
-Arbeitsmaterial, Differenzierung, Quiz für Moodle, Lernlandkarten für edumaps, KI-Chatbots für den
-Kurs und mehr. Die Skills sind nach den **Kategorien von AIS.chat** geordnet.
+KI-Skills für Lehrkräfte an **berufsbildenden Schulen** 
+Die Skills sind nach den **Kategorien von AIS.chat** geordnet.
 
 > Jeder Skill liefert einen **ersten, vollständigen und geprüften Entwurf** – keine fertige
 > Entscheidung. Fachliche Richtigkeit, Einsatz und Freigabe verantwortet die Lehrkraft bzw. das
 > Bildungsgangteam.
 
-**Bezugsrahmen:** Leitlinie **SchuCu-BBS 2024** (verbindlich: Kompetenzmodell, sechs Phasen der
-vollständigen Handlung, Begriffe), DQR, Rahmenrichtlinien des Beruflichen Gymnasiums, Erlasse zu
-BNE und Demokratiebildung. Die Beispiele stammen aus Metalltechnik, SHK, Informationstechnik und
-dem BG Technik; die Skills selbst sind berufsfeldübergreifend.
+**Bezugsrahmen:** Niedersachsen, Leitlinie **SchuCu-BBS 2024**, DQR, Rahmenrichtlinien des Beruflichen Gymnasiums. Die Skills selbst sind berufsfeldübergreifend. Schwerpunkt Gewerbe-Technik
 
 ## Schnellstart
 
 | Wo arbeiten Sie? | So geht's |
 |---|---|
 | **Claude** (claude.ai, Desktop-App) | Unter **Releases** das Paket eines Skills (`<skill>.zip`) oder einer Kategorie herunterladen und in Claude unter *Einstellungen → Fähigkeiten → Skills* hochladen (Kategorie-Pakete vorher entpacken: ein Skill je Upload). Claude lädt einen Skill, sobald der Auftrag passt. |
-| **AIS.chat** oder andere Assistenten ohne Skill-Funktion | Datei `ais-chat/<kategorie>/<skill>.md` öffnen: den Teil **ANWEISUNG** als Anweisung eines eigenen Assistenten einfügen, die **ANHÄNGE** als Wissen bzw. Datei hochladen. Hat der Assistent ein Zeichenlimit, nur die ANWEISUNG einfügen und die Datei vollständig hochladen. **ACHTUNG:** Einige Skills sind für AIS-Chat zu lang! |
-| **Claude Code** | Skill-Ordner aus `skills/<kategorie>/` nach `~/.claude/skills/` (persönlich) oder `<projekt>/.claude/skills/` kopieren. |
+| **AIS.chat** oder andere Assistenten ohne Skill-Funktion | Datei `ais-chat/<kategorie>/<skill>.md` öffnen: den Teil **ANWEISUNG** als Anweisung eines eigenen Assistenten einfügen, die **ANHÄNGE** als Wissen bzw. Datei hochladen. Hat der Assistent ein Zeichenlimit, nur die ANWEISUNG einfügen und die Datei vollständig hochladen. **ACHTUNG:** Viele Skills sind für AIS-Chat zu lang! |
+| **Claude Code** (empfohlen) | Skill-Ordner aus `skills/<kategorie>/` nach `~/.claude/skills/` (persönlich) oder `<projekt>/.claude/skills/` kopieren. |
 
 **Statt Claude und AIS.chat können auch andere Anbieter wie ChatGPT/Gemini oder Fobizz/SchulKI genutzt werden.**
 
-Für den Einstieg reichen `unterricht-entwickeln` (wählt und verkettet die übrigen Skills) und die
-Skills für Ihr Vorhaben. Beispiel:
-
-> „Erstelle eine Lernsituation nach SchuCu-BBS 2024 für Industriemechaniker im 1. Jahr zur
-> Wartung eines Gurtförderers, 16 Stunden, mit Material für die erste Doppelstunde. Drei SuS
-> haben Deutsch als Zweitsprache."
+Der Skill `unterricht-entwickeln` wählt und verkettet die übrigen Skills.
 
 ## Die Skills nach Kategorien
 
@@ -103,7 +93,7 @@ Skills für Ihr Vorhaben. Beispiel:
 ## So arbeiten die Skills zusammen
 
 - **Unabhängig:** Jeder Skill funktioniert allein. Fehlende Angaben ersetzt er durch markierte
-  Annahmen (`⚠️ Annahme:`), statt lange nachzufragen; Unsicheres markiert er mit `🔎 Prüfen:`.
+  Annahmen (`⚠️ Annahme:`) statt lange nachzufragen; Unsicheres markiert er mit `🔎 Prüfen:`.
 - **Kombinierbar:** Alle Skills folgen demselben Skill-Vertrag (`references/skill-vertrag.md` in
   jedem Skill): gleiche Begriffe, gleicher Dateikopf, nummerierte Dateinamen und eine gemeinsame
   **Planungsakte** (`00_planungsakte.md`), über die Ergebnisse weitergereicht werden.
@@ -111,8 +101,8 @@ Skills für Ihr Vorhaben. Beispiel:
   Material*, *LS prüfen*, *Unterrichtsbesuch vorbereiten*, *Material digital ausspielen*, *KI-Chatbot im Kurs*,
   *Unterricht reflektieren*) und prüft an festen Stellen: Planung, Material, Abschluss, vor jedem
   Schülerversuch und vor jeder Veröffentlichung.
-- **Ohne Skill-Funktion** (z. B. AIS.chat) wird die Planungsakte von Hand zwischen den Assistenten
-  weitergegeben.
+- **Ohne Skill-Funktion** (z. B. AIS.chat) muss die Planungsakte von Hand zwischen den Assistenten
+  weitergegeben werden.
 
 ## Datenschutz und Verantwortung
 
@@ -125,7 +115,7 @@ Skills für Ihr Vorhaben. Beispiel:
 - **Experimente:** Gefährdungsbeurteilung nur als Entwurf; Vorversuch und Freigabe verantwortet
   die Lehrkraft.
 - **Veröffentlichen und Kennzeichnen:** Material für Lernende erst nach eigener Prüfung
-  freigeben und als KI-unterstützt kennzeichnen (`ki-kennzeichnung`).
+  freigeben und gegebenenfalls als KI-unterstützt kennzeichnen (`ki-kennzeichnung`).
 - Vor dem Einsatz von KI-Chatbots mit Lernenden die Vorgaben der Schule (Schulleitung,
   Datenschutzbeauftragte bzw. Datenschutzbeauftragter) beachten.
 
@@ -147,7 +137,12 @@ skills/<kategorie>/<skill>/     Skill für Claude: SKILL.md, references/, assets
 ais-chat/<kategorie>/<skill>.md Fassung für AIS.chat und andere Assistenten (ANWEISUNG + ANHÄNGE)
 LICENSE.md                      Lizenz
 ```
+## Leitlinien für Skills
 
+- Code vor KI. Was regelbasiert gelöst werden kann wird durch ein (KI-generiertes) Python-Skript umgesetzt.
+- Deterministisches Verhalten. Arbeitsblätter, Klausuren, Unterrichtsmaterial sollen einheitlichen Regeln folgen.
+- Editierbarkeit. Jede KI-Antwort erst als Markdown. Ein Skript wandelt nach manueller Überarbeitung Markdown ins Zielformat (Textverarbeitung, Webseite, PDF).
+- 
 ## Rückmeldung
 
 Fehler, Wünsche und Erfahrungen bitte als **Issue** in diesem Repository. 
